@@ -6,7 +6,7 @@
 <title>Uncertainty Quantification for Dynamical Networks</title>
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <link rel="stylesheet" href="vendor/reveal.css">
-<link rel="stylesheet" href="deck.css?v=44">
+<link rel="stylesheet" href="deck.css?v=46">
 </head>
 <body>
 <div class="reveal">
@@ -113,7 +113,7 @@
   <div class="viz" data-viz="twokinds"></div>
   <p class="cap" style="opacity:0">Spread = luck + not knowing. In symbols, Var Z = E[Var(Z | β)] + Var(E[Z | β]). Data shrinks only the second term; the first is the floor under every forecast.</p>
   <p class="refs">Der Kiureghian &amp; Ditlevsen 2009 · Hüllermeier &amp; Waegeman 2021</p>
-  <aside class="notes">Three beats. Left: aleatoric, the randomness that stays when you know everything. Right: epistemic, the part that is only ignorance, so data can shrink it. The law of total variance in the caption is the only formula of Part 0; it says the two add up. On the ladder two slides from now, rung 1 is the left panel and rungs 2 to 5 are all versions of the right one.</aside>
+  <aside class="notes">Three beats. Left: aleatoric, the randomness that stays when you know everything. Right: epistemic, the part that is only ignorance, so data can shrink it. The law of total variance in the caption is the first formula of Part 0; it says the two add up. On the ladder two slides from now, rung 1 is the left panel and rungs 2 to 5 are all versions of the right one.</aside>
 </section>
 
 <section class="slide fig">
@@ -170,9 +170,9 @@
 
 <!-- ================= PART 1 ================= -->
 <section class="slide opener">
-  <div class="op-left"><p class="eyebrow">Part 1 of 8 · 10 min</p><p class="op-num">1</p><h1>Luck</h1><p class="op-sub">the randomness you can’t remove</p><p class="op-q">“Suppose we knew everything about the virus and the ward. How big will it get?”</p><p class="thm"><b>The one theorem.</b> A quantile estimated from n runs is off by about √(p(1−p)/n) in probability: from 2000 runs, the 5% and 95% edges of our band are good to about one person (Dvoretzky–Kiefer–Wolfowitz).</p></div>
+  <div class="op-left"><p class="eyebrow">Part 1 of 8 · 10 min</p><p class="op-num">1</p><h1>Luck</h1><p class="op-sub">the randomness you can’t remove</p><p class="op-q">“Suppose we knew everything about the virus and the ward. How big will it get?”</p><p class="thm"><b>The one theorem.</b> The empirical CDF at any point is off by about √(p(1−p)/n) in units of probability, and the Dvoretzky–Kiefer–Wolfowitz inequality makes that uniform over all quantiles: from 2000 runs, the edges of our band are good to about one person.</p></div>
   <div class="op-right"><div data-viz="ladder" data-lit="1"></div></div>
-  <aside class="notes">Read the question aloud. It is what the whole part answers.</aside>
+  <aside class="notes">Rung 1 lit. Read the question aloud: it is what the whole part answers, and the only rung no measurement removes.</aside>
 </section>
 
 <section class="slide fig">
@@ -215,7 +215,7 @@
   </div>
   <p class="cap"></p>
   <p class="refs">Karrer &amp; Newman 2010</p>
-  <aside class="notes">The orange box is the test we run at the end of every part: did the band contain what happened, and how wide was it? Coverage alone is easy, say zero to 75 and you are always right. The pair is the honest score. The <span data-num="fig2.dieout_pct">30</span>% that die out sit outside the band on purpose and are reported as their own number.</aside>
+  <aside class="notes">The orange box is the test we run at the end of every part: did the band contain what happened, and how wide was it? Coverage alone is easy, say zero to 75 and you are always right. The pair is the honest score. The <span data-num="fig2.dieout_pct">31</span>% that die out sit outside the band on purpose and are reported as their own number.</aside>
 </section>
 
 <section class="slide fig">
@@ -295,9 +295,9 @@
 
 <!-- ================= PART 3 ================= -->
 <section class="slide opener">
-  <div class="op-left"><p class="eyebrow">Part 3 of 8 · 9 min</p><p class="op-num">3</p><h1>A graph we don’t fully know</h1><p class="op-sub">the badges missed a third of the contacts</p><p class="op-q">“The badges recorded the contacts. But badges miss things. How wrong does that make us?”</p><p class="thm"><b>The one theorem.</b> Averaging the forecast over graphs drawn from p(graph | badges) gives the posterior predictive, and its 90% band is honest exactly when that graph distribution is: a wrong prior over missed contacts is a wrong band (Bayes; Génois et al. 2015 for the missed-contact rate).</p></div>
+  <div class="op-left"><p class="eyebrow">Part 3 of 8 · 9 min</p><p class="op-num">3</p><h1>A graph we don’t fully know</h1><p class="op-sub">the badges missed a third of the contacts</p><p class="op-q">“The badges recorded the contacts. But badges miss things. How wrong does that make us?”</p><p class="thm"><b>The one theorem.</b> Averaging the forecast over graphs drawn from p(graph | badges) gives the posterior predictive, and its 90% band is honest exactly when that graph distribution is: a wrong prior over missed contacts is a wrong band (Bayes; Génois et al. 2015 on what population sampling loses).</p></div>
   <div class="op-right"><div data-viz="ladder" data-lit="3"></div></div>
-  <aside class="notes">Rung 3 lit. The badges missed about a third of the contacts; Génois et al. 2015 measured this on the same kind of data. Nine minutes: one slide on what missing edges do to the band, one on three ways to put a band on a graph.</aside>
+  <aside class="notes">Rung 3 lit. In this part the badges miss about a third of the contacts, a rate we set; Génois et al. 2015 show what is lost when part of a population is never sampled. Nine minutes: one slide on what missing edges do to the band, one on three ways to put a band on a graph.</aside>
 </section>
 
 <section class="slide fig">
@@ -324,7 +324,7 @@
 <section class="slide opener">
   <div class="op-left"><p class="eyebrow">Part 4 of 8 · 14 min · after the break</p><p class="op-num">4</p><h1>What we can’t see</h1><p class="op-sub">who is infected right now</p><p class="op-q">“We test 30% of the ward every two days. Tests miss 10% of cases. Who is infected right now?”</p><p class="thm"><b>The one theorem.</b> With K copies the filter’s estimate converges to the true posterior at rate 1/√K (Del Moral 2004), but the K needed grows exponentially with the dimension of what is observed: that is why 1000 copies collapse on a city (Snyder et al. 2008).</p></div>
   <div class="op-right"><div data-viz="ladder" data-lit="4"></div></div>
-  <aside class="notes">Back from the break, rung 4 lit. Now we observe the outbreak itself, badly: 30% tested every two days, and the tests miss 10%. The theorem says why 1000 copies are enough for 75 people and collapse on a city. Thirteen minutes.</aside>
+  <aside class="notes">Back from the break, rung 4 lit. Now we observe the outbreak itself, badly: 30% tested every two days, and the tests miss 10%. The theorem says why 1000 copies are enough for 75 people and collapse on a city. Fourteen minutes.</aside>
 </section>
 
 <section class="slide fig">
@@ -344,12 +344,12 @@
       <p class="m"><b>Predict</b> &nbsp; <i>x̂</i><sup>−</sup> = <i>F x̂</i>, &nbsp; <i>P</i><sup>−</sup> = <i>F P F</i><sup>T</sup> + <i>Q</i></p>
       <p class="m"><b>Update</b> &nbsp; <i>K</i> = <i>P</i><sup>−</sup><i>H</i><sup>T</sup> (<i>H P</i><sup>−</sup><i>H</i><sup>T</sup> + <i>R</i>)<sup>−1</sup>, &nbsp; <i>x̂</i> = <i>x̂</i><sup>−</sup> + <i>K</i> (<i>y</i> − <i>H x̂</i><sup>−</sup>), &nbsp; <i>P</i> = (<i>I</i> − <i>K H</i>) <i>P</i><sup>−</sup></p>
       <p>The model moves the state forward and the uncertainty grows by <i>Q</i>. The data pull it back by the gain <i>K</i>: a weight between how sure the model is (<i>P</i><sup>−</sup>) and how noisy the tests are (<i>R</i>). On the last slide <i>K</i> was one number. Here it is a matrix, so one city&rsquo;s cases can correct its neighbours.</p></div>
-    <div class="card"><p class="k">Where it ran · Li, Pei et al. 2020</p>
+    <div class="card"><p class="k">Where it ran · Li et al. 2020</p>
       <p>COVID-19 in China, January 2020: an SEIR model in each of 375 cities, linked by the daily travel between them. The state is the exposed, reported and unreported infectious people in every city, plus the transmission rates.</p>
       <p><i>P</i> is too big to write down, so 300 copies of the model stand in for it, an ensemble Kalman filter: their spread is <i>P</i><sup>−</sup>, their co-movement its off-diagonal terms. Each day the reported counts nudge every copy toward the data.</p>
       <p class="dark">The estimate that came out: about 86% of infections went undocumented before the travel restrictions, and the undocumented were about half as infectious. The same two lines as the ward, at country scale.</p></div>
   </div>
-  <p class="refs">Kalman 1960 · Evensen 2003 · Li, Pei et al. 2020</p>
+  <p class="refs">Kalman 1960 · Evensen 2003 · Li et al. 2020</p>
   <aside class="notes">Two cards. Left: the two lines everyone should leave with, predict then update, and what K means. Right: the same filter run by someone else on a real network: Li, Pei and colleagues in Science, 2020, a metapopulation SEIR on 375 Chinese cities joined by travel data, fitted day by day with an ensemble adjustment Kalman filter of 300 members. The headline number, 86% undocumented, came out of the filter, with its band. One and a half minutes.</aside>
 </section>
 
@@ -393,7 +393,7 @@
   <div class="cols recipe">
     <div class="steps build">
       <div class="step"><span class="n">1</span><span>Take any forecaster. Keep a stock of past cases it was not trained on: the <b>calibration cases</b>.</span></div>
-      <div class="step"><span class="n">2</span><span>On those, measure how far off it was: |truth − forecast|. Take the 90th percentile, the ⌈(<i>n</i>+1) · 0.9⌉-th smallest. Call it <i>q</i>.</span></div>
+      <div class="step"><span class="n">2</span><span>On those, measure how far off it was: |truth − forecast|. Take the 90th percentile, the ⌈(<i>n</i>+1) · 0.9⌉‑th smallest. Call it <i>q</i>.</span></div>
       <div class="step"><span class="n">3</span><span>From now on, report forecast ± <i>q</i>: then P(truth ∈ forecast ± <i>q</i>) ≥ 90%.</span></div>
     </div>
     <div class="viz" data-viz="recipe" data-beat-index="1,2"></div>
@@ -462,13 +462,13 @@
 <section class="slide opener">
   <div class="op-left"><p class="eyebrow">Part 6 of 8 · 11 min</p><p class="op-num">6</p><h1>Running it backwards</h1><p class="op-sub">forward is done: now the same three lines, backwards</p><p class="op-q">“It’s day 8. We have a good picture of who is infected. Who started it?”</p><p class="thm"><b>The one theorem.</b> On a regular tree, the person with the most orderings of infection consistent with the picture is the maximum-likelihood source, and is found in linear time; on a general graph the likelihood needs simulation or message passing (Shah &amp; Zaman 2011).</p></div>
   <div class="op-right"><div data-viz="ladder" data-lit="6"></div></div>
-  <aside class="notes">Rung 6 is not a new kind of uncertainty: the same ladder, run backwards. Day 8, we know who is infected; who started it? The theorem: on a tree the most likely source is the node with the most consistent infection orderings, found in linear time (Shah &amp; Zaman 2011); on our graph we simulate. Eleven minutes.</aside>
+  <aside class="notes">Part 6 is not a new rung: the same ladder, run backwards. Day 8, we know who is infected; who started it? The theorem: on a tree the most likely source is the node with the most consistent infection orderings, found in linear time (Shah &amp; Zaman 2011); on our graph we simulate. Eleven minutes.</aside>
 </section>
 
 <section class="slide fig">
   <p class="eyebrow">Part 6 · Running it backwards</p>
   <h2>Why it’s hard: many starts, one ending</h2>
-  <p class="eq"><i>R</i>(<i>v</i>) = <i>n</i>! / ∏<sub><i>u</i></sub> <i>T<sub>u</sub><sup>v</sup></i>, &nbsp; <i>P</i>(<i>v</i> | picture) ∝ <i>R</i>(<i>v</i>) <span class="w">rumour centrality: the number of infection orderings that start at <i>v</i>; <i>T<sub>u</sub><sup>v</sup></i> is the size of the subtree under <i>u</i></span></p>
+  <p class="eq"><i>R</i>(<i>v</i>) = <i>n</i>! / ∏<sub><i>u</i></sub> <i>T<sub>u</sub><sup>v</sup></i>, &nbsp; <i>P</i>(<i>v</i> | picture) ∝ <i>R</i>(<i>v</i>) <span class="w">rumour centrality: the number of infection orderings that start at <i>v</i>; <i>T<sub>u</sub><sup>v</sup></i> is the size of the subtree under <i>u</i> when the tree is rooted at <i>v</i></span></p>
   <div class="viz" data-viz="tree"></div>
   <p class="cap"></p>
   <p class="refs">Shah &amp; Zaman 2011 · Antulov-Fantulin et al. 2015</p>
@@ -486,15 +486,15 @@
 
 <!-- ================= PART 7 ================= -->
 <section class="slide opener">
-  <div class="op-left"><p class="eyebrow">Part 7 of 8 · 12 min</p><p class="op-num">7</p><h1>Deciding anyway</h1><p class="op-sub">before anyone is sick, patient zero included</p><p class="op-q">“We have 8 doses, before the next outbreak. Whom do we vaccinate?”</p><p class="thm"><b>The one theorem.</b> Expected people saved is submodular, so greedy picking is within 63% of the best set (Nemhauser et al. 1978; Kempe et al. 2003); the bad-day objective is not, and the guarantee weakens (Ohsaka &amp; Yoshida 2017).</p></div>
+  <div class="op-left"><p class="eyebrow">Part 7 of 8 · 12 min</p><p class="op-num">7</p><h1>Deciding anyway</h1><p class="op-sub">before anyone is sick, patient zero included</p><p class="op-q">“We have 8 doses, before the next outbreak. Whom do we vaccinate?”</p><p class="thm"><b>The one theorem.</b> The spread of a seed set is submodular, so greedy seeding gets at least 63% of the best (Nemhauser et al. 1978; Kempe et al. 2003). People saved by vaccination is not, so our greedy eight are a heuristic checked by simulation; the bad day loses even that (Ohsaka &amp; Yoshida 2017).</p></div>
   <div class="op-right"><div data-viz="ladder" data-lit="7"></div></div>
-  <aside class="notes">Rung 7, deciding: eight doses before the next outbreak, so even patient zero is unknown. The theorem is why greedy works for the average (submodular, the 63% guarantee) and why the bad-day objective loses that guarantee (Ohsaka &amp; Yoshida 2017). Thirteen minutes, and the room gets to pick eight.</aside>
+  <aside class="notes">Part 7, deciding: eight doses before the next outbreak, so even patient zero is unknown. The theorem is why greedy works for seeding (submodular, the 63% guarantee), why people saved by vaccination has no such guarantee, and why the bad day loses even the heuristic (Ohsaka &amp; Yoshida 2017). Twelve minutes, and the room gets to pick eight.</aside>
 </section>
 
 <section class="slide fig">
   <p class="eyebrow">Part 7 · Deciding anyway</p>
   <h2>We have 8 doses. Whom do we vaccinate?</h2>
-  <p class="eq"><i>f</i>(<i>S</i><sub>greedy</sub>) ≥ (1 − 1/<i>e</i>) <i>f</i>(<i>S</i>*) ≈ 0.63 <i>f</i>(<i>S</i>*) <span class="w">people saved is submodular, so adding the best next dose eight times is within 37% of the best set</span></p>
+  <p class="eq"><i>f</i>(<i>S</i><sub>greedy</sub>) ≥ (1 − 1/<i>e</i>) <i>f</i>(<i>S</i>*) ≈ 0.63 <i>f</i>(<i>S</i>*) <span class="w">for seeding spread, which is submodular; people saved by vaccination is not, so these eight are greedy picks, checked by simulation</span></p>
   <div class="viz" data-viz="vax"></div>
   <p class="cap"></p>
   <p class="refs">Kempe et al. 2003 · Rockafellar &amp; Uryasev 2000 · Ohsaka &amp; Yoshida 2017</p>
@@ -507,7 +507,7 @@
   <p class="eq">CVaR<sub>0.1</sub>(<i>Z</i>) = E[<i>Z</i> | <i>Z</i> in the worst 10%] <span class="w">the average of the bad days; notch 2 of the dial minimises it</span></p>
   <div class="viz" data-viz="riskdial"></div>
   <p class="cap"></p>
-  <p class="refs">Rockafellar &amp; Uryasev 2000 · Staib et al. 2019 · Esfahani &amp; Kuhn 2018 · Ohsaka &amp; Yoshida 2017 · Chen et al. 2016</p><aside class='notes'>Greedy over the 25 most connected, 60 common scenarios per evaluation, then 400 fresh scenarios for the numbers. If the three sets agree, say so: that is a fact about this ward, not about the method.</aside>
+  <p class="refs">Rockafellar &amp; Uryasev 2000 · Staib et al. 2019 · Esfahani &amp; Kuhn 2018 · Ohsaka &amp; Yoshida 2017 · Chen et al. 2016</p><aside class='notes'>Convention: CVaR with α = 0.1 here means the mean of the worst 10%; Rockafellar and Uryasev write the same quantity as CVaR at confidence 0.9. Greedy over the 25 most connected, 60 common scenarios per evaluation, then 400 fresh scenarios for the numbers. If the three sets agree, say so: that is a fact about this ward, not about the method.</aside>
 </section>
 
 <section class="slide fig">
@@ -538,7 +538,7 @@
   <h2>Which method, when</h2>
   <div class="viz" data-viz="flow"></div>
   <p class="cap"></p>
-  <p class="refs"></p><aside class='notes'>Five questions in order. Point at the parts as you go; this is the slide to photograph.</aside>
+  <aside class='notes'>Five questions in order. Point at the parts as you go; this is the slide to photograph.</aside>
 </section>
 
 <section class="slide fig">
@@ -546,11 +546,11 @@
   <h2>Seven questions, one tool each, and what each costs at scale</h2>
   <table class="map build">
     <tr><th>Uncertainty</th><th>Looks like</th><th>Tool</th><th>Check: coverage · width</th><th>Cost at a million nodes</th></tr>
-    <tr><td>Luck</td><td>same inputs, different outcomes</td><td>simulate, report quantiles</td><td class="num">90% · <span data-num="fig2.big_width">10</span></td><td>cheap: runs are independent, so parallel</td></tr>
-    <tr><td>Numbers we don’t know</td><td>β, γ unknown</td><td>posterior (ABC, or MCMC: a random walk that visits β in proportion to fit), sensitivity</td><td class="num"><span data-num="fig4.cov_pct">100</span>% · <span data-num="fig4.width20">15</span></td><td>the bottleneck: thousands of simulations; use a neural or surrogate posterior</td></tr>
+    <tr><td>Luck</td><td>same inputs, different outcomes</td><td>simulate, report quantiles</td><td class="num"><span data-num="fig2.big_inside_pct">94</span>% · <span data-num="fig2.big_width">10</span></td><td>cheap: runs are independent, so parallel</td></tr>
+    <tr><td>Numbers we don’t know</td><td>β, γ unknown</td><td>posterior (ABC, or MCMC: a random walk that visits β in proportion to fit), sensitivity</td><td class="num"><span data-num="fig4.cov_pct">100</span>% · <span data-num="fig4.width20">15</span> at day 20</td><td>the bottleneck: thousands of simulations; use a neural or surrogate posterior</td></tr>
     <tr><td>A graph we don’t fully know</td><td>missing contacts</td><td>edge probabilities, latent space, infer from dynamics</td><td class="num"><span data-num="fig6.cov_plausible">100</span>% · <span data-num="fig6.width_plausible">70</span> vs <span data-num="fig6.cov_recorded">6</span>% · <span data-num="fig6.width_recorded">56</span></td><td>sample graphs, rerun: multiplies the cost above</td></tr>
-    <tr><td>What we can’t see</td><td>few noisy tests</td><td>particle or ensemble filter, uncertainty map</td><td class="num"><span data-num="fig8.rep.coverage">83</span>% · <span data-num="fig8.rep.width">7</span> → <span data-num="p2.filterfix.cov_after">93</span>% fixed</td><td>particles collapse in high dimension; ensemble and local filters are the fix</td></tr>
-    <tr><td>A model that is wrong</td><td>reality isn’t the simulator</td><td>conformal calibration</td><td class="num"><span data-num="fig10.conf_cov">89</span>% · <span data-num="fig10.conf_width_r">19</span></td><td>free: one quantile</td></tr>
+    <tr><td>What we can’t see</td><td>few noisy tests</td><td>particle or ensemble filter, uncertainty map</td><td class="num"><span data-num="fig8.rep.coverage">83</span>% · <span data-num="fig8.rep.width">6.6</span> → <span data-num="p2.filterfix.cov_after">93</span>% fixed</td><td>particles collapse in high dimension; ensemble and local filters are the fix</td></tr>
+    <tr><td>A model that is wrong</td><td>reality isn’t the simulator</td><td>conformal calibration</td><td class="num"><span data-num="fig10.conf_cov">89</span>% · <span data-num="fig10.conf_width_r">21</span></td><td>free: one quantile</td></tr>
     <tr><td>Backwards</td><td>who started it</td><td>posterior over suspects, a set</td><td class="num"><span data-num="rep100.set_hit_pct">70</span>% · <span data-num="rep100.set_size">31.0</span> people</td><td>suspects × simulations; message passing instead of simulating</td></tr>
     <tr><td>Deciding</td><td>whom to vaccinate</td><td>CVaR or robust, against a set</td><td class="num">bad day <span data-num="rep100_plan.pred_cvar">52</span> → <span data-num="rep100_plan.fresh_cvar">52</span></td><td>greedy is near-optimal on average; weaker for the bad day (Ohsaka &amp; Yoshida 2017)</td></tr>
   </table>
@@ -624,10 +624,10 @@
 </div>
 <script src="vendor/reveal.js"></script>
 <script src="vendor/d3.js"></script>
-<script src="sim.js?v=44"></script>
-<script src="charts.js?v=44"></script>
+<script src="sim.js?v=46"></script>
+<script src="charts.js?v=46"></script>
 <script>
-Promise.all([fetch("data.json?v=44"), fetch("geo.json?v=44"), fetch("everywhere.json?v=44")].map(p => p.then(r => r.json()))).then(([D, G, EV]) => { D.geo = G; D.everywhere = EV;
+Promise.all([fetch("data.json?v=46"), fetch("geo.json?v=46"), fetch("everywhere.json?v=46")].map(p => p.then(r => r.json()))).then(([D, G, EV]) => { D.geo = G; D.everywhere = EV;
   Sim.init(D.ward); window.DECK = D; Charts.fill(document, D);
   // cards, steps and table rows build one per arrow press
   document.querySelectorAll(".build > .card, .build > .step, .build > .check, .build > .note, table.build tr:not(:first-child)").forEach(el => el.classList.add("fragment", "fade-up"));

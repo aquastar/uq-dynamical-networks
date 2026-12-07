@@ -207,6 +207,24 @@
   "year": 2022
  },
  {
+  "part": "Photographs, portraits, satellite images and maps",
+  "cite": "Li et al. 2020, fig. 1",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7164387/",
+  "title": "Figure 1, panels A to C, of “Substantial undocumented infection facilitates the rapid dissemination of novel coronavirus (SARS-CoV-2)”: simulations and reported daily cases (cropped for the slides)",
+  "venue": "Science 368:489; open-access article, attribution required, not for commercial advantage",
+  "authors": "Ruiyun Li, Sen Pei, Bin Chen, Yimeng Song et al.",
+  "year": 2020
+ },
+ {
+  "part": "Photographs, portraits, satellite images and maps",
+  "cite": "Cramer et al. 2022, fig. 4",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9169655/",
+  "title": "Figure 4 of “Evaluation of individual and ensemble probabilistic forecasts of COVID-19 mortality in the United States”: forecasts and 95% interval coverage (two of four states; cropped for the slides)",
+  "venue": "PNAS 119:e2113561119; CC BY 4.0",
+  "authors": "Estee Y. Cramer, Evan L. Ray, Velma K. Lopez, Johannes Bracher et al.",
+  "year": 2022
+ },
+ {
   "part": "Part 0 · Why graphs, what UQ is",
   "cite": "Der Kiureghian & Ditlevsen 2009",
   "url": "https://doi.org/10.1016/j.strusafe.2008.06.020",

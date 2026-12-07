@@ -6,7 +6,7 @@ window.Charts = (function () {
   // orange = the check or a warning, grey = the naive baseline, ink = fixed facts (observations, patient zero),
   // light / red / amber = susceptible / infectious / recovered. Roles are shapes (circle, square, diamond, triangle)
   // with a colour each, so nothing on the ward depends on telling green from orange.
-  const C = { ink: "#1F1E1B", muted: "#5F5D50", line: "#DDD8CC", blue: "#2B5C9E", blueSoft: "#E3EAF4", orange: "#F76902", orangeSoft: "#FDEBDC", red: "#D12F2A", green: "#2E7D4F", grey: "#8A867C", light: "#C9C5BA", amber: "#F59E0B", paper: "#FBFAF7" };
+  const C = { ink: "#1F1E1B", muted: "#5F5D50", line: "#DDD8CC", blue: "#2B5C9E", blueSoft: "#E3EAF4", orange: "#F76902", orangeSoft: "#FDEBDC", red: "#D12F2A", green: "#2E7D4F", grey: "#8A867C", light: "#C9C5BA", amber: "#F59E0B", paper: "#FFFFFF" };
   const SYM = [d3.symbolCircle, d3.symbolSquare, d3.symbolDiamond, d3.symbolTriangle];
   const symPath = (role, r) => d3.symbol().type(SYM[role]).size(Math.PI * r * r)();
   const R = {};
@@ -479,7 +479,7 @@ a day, on average`, -60, -90, C.muted, 18);
 
   // 5 · forecast hub
   R.hub = (e, D) => {
-    const f = frame(e, 1300, 560); const x = d3.scaleLinear().domain([.4, 1.02]).range([0, f.iw]), y = d3.scaleLinear().domain([0, 1]).range([f.ih, 0]); axes(f, x, y, "confidence the band claimed", "how often the truth was inside", { xt: 0, yt: 5 }); f.g.select(".ax-x").remove();
+    const f = frame(e, 900, 560); const x = d3.scaleLinear().domain([.4, 1.02]).range([0, f.iw]), y = d3.scaleLinear().domain([0, 1]).range([f.ih, 0]); axes(f, x, y, "confidence the band claimed", "how often the truth was inside", { xt: 0, yt: 5 }); f.g.select(".ax-x").remove();
     for (const [v, lab] of [[.5, "50% band"], [.95, "95% band"]]) f.g.append("text").attr("x", x(v)).attr("y", f.ih + 30).attr("text-anchor", "middle").attr("font-size", 20).attr("fill", C.muted).text(lab);
     const L = Layers(f.svg);
     const l0 = L.add().attr("transform", T(f)); l0.append("line").attr("x1", x(.4)).attr("y1", y(.4)).attr("x2", x(1)).attr("y2", y(1)).attr("stroke", C.grey).attr("stroke-dasharray", "7 5").attr("stroke-width", 2.5);
@@ -489,7 +489,7 @@ a day, on average`, -60, -90, C.muted, 18);
     const c95 = Object.entries(D.hub).filter(([n]) => n !== "COVIDhub-ensemble").map(([, v]) => v[0]); const nClose = c95.filter(v => Math.abs(v - .95) <= .05).length, nModels = c95.length; const words = ["none", "one", "two", "three", "four", "five", "six"];
     note(l0, x(.95), y(.31), `${nModels} models, 55 locations, 79 weeks.${R.PRINT ? "" : " Hover for names."}`, -120, 40, C.muted, 19);
     const l1 = L.add().attr("transform", T(f)); note(l1, x(.95), y(.93), `only ${words[nClose] || nClose} of ${nModels} within five points of 95%`, -200, -30, C.orange);
-    const ens = D.hub["COVIDhub-ensemble"]; const l2 = L.add().attr("transform", T(f)); l2.selectAll("circle").data([[.5, ens[1]], [.95, ens[0]]]).join("circle").attr("cx", d => x(d[0])).attr("cy", d => y(d[1])).attr("r", 14).attr("fill", "none").attr("stroke", C.blue).attr("stroke-width", 5); note(l2, x(.5), y(ens[1]), `the ensemble of all models: ${ens[1]} and ${ens[0]}`, 60, -150, C.blue);
+    const ens = D.hub["COVIDhub-ensemble"]; const l2 = L.add().attr("transform", T(f)); l2.selectAll("circle").data([[.5, ens[1]], [.95, ens[0]]]).join("circle").attr("cx", d => x(d[0])).attr("cy", d => y(d[1])).attr("r", 14).attr("fill", "none").attr("stroke", C.blue).attr("stroke-width", 5); note(l2, x(.5), y(ens[1]), `the ensemble: ${ens[1]} and ${ens[0]}`, 60, -150, C.blue);
     return { steps: 3, caps: [`Leaving the ward for one slide. The US COVID-19 Forecast Hub: ${nModels} models, one of them the Hub’s own baseline, forecasting deaths in the 50 states and five more locations for 79 weeks. Same test as ours.`, `Individual models’ 95% bands held the truth between ${Math.round(100 * d3.min(c95))}% and ${Math.round(100 * d3.max(c95))}% of the time. Almost all over-confident.`, `Best calibrated and most accurate overall: the ensemble of everyone, at ${Math.round(100 * ens[0])}% for its 95% band; ${nClose === 1 ? "one single model matched it" : (words[nClose] || nClose) + " single models came close"}. Several models disagreeing is Part 4’s crowd of copies, with models instead of simulations.`], show: k => L.show(k + 1) };
   };
 

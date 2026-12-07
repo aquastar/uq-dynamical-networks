@@ -217,6 +217,24 @@
  },
  {
   "part": "Part 1 · Luck",
+  "cite": "Kermack & McKendrick 1927",
+  "url": "https://doi.org/10.1098/rspa.1927.0118",
+  "title": "A contribution to the mathematical theory of epidemics",
+  "venue": "Proceedings of the Royal Society A",
+  "year": 1927,
+  "authors": "William Ogilvy Kermack, A. G. McKendrick"
+ },
+ {
+  "part": "Part 1 · Luck",
+  "cite": "Pastor-Satorras et al. 2015",
+  "url": "https://doi.org/10.1103/RevModPhys.87.925",
+  "title": "Epidemic processes in complex networks",
+  "venue": "Reviews of Modern Physics",
+  "year": 2015,
+  "authors": "Romualdo Pastor-Satorras, Claudio Castellano, Piet Van Mieghem, Alessandro Vespignani"
+ },
+ {
+  "part": "Part 1 · Luck",
   "cite": "Newman 2002",
   "url": "https://doi.org/10.1103/physreve.66.016128",
   "title": "Spread of epidemic disease on networks",
@@ -268,6 +286,24 @@
   "venue": "Physical Review E",
   "year": 2010,
   "authors": "Brian Karrer, M. E. J. Newman"
+ },
+ {
+  "part": "Part 1 · Luck",
+  "cite": "Dvoretzky, Kiefer & Wolfowitz 1956",
+  "url": "https://doi.org/10.1214/aoms/1177728174",
+  "title": "Asymptotic Minimax Character of the Sample Distribution Function and of the Classical Multinomial Estimator",
+  "venue": "The Annals of Mathematical Statistics",
+  "year": 1956,
+  "authors": "A. Dvoretzky, J. Kiefer, J. Wolfowitz"
+ },
+ {
+  "part": "Part 1 · Luck",
+  "cite": "Massart 1990",
+  "url": "https://doi.org/10.1214/aop/1176990746",
+  "title": "The Tight Constant in the Dvoretzky-Kiefer-Wolfowitz Inequality",
+  "venue": "The Annals of Probability",
+  "year": 1990,
+  "authors": "P. Massart"
  },
  {
   "part": "Part 2 · Numbers we don’t know",
@@ -574,6 +610,15 @@
   "venue": "Springer (book)",
   "authors": "Vladimir Vovk, Alex Gammerman, Glenn Shafer",
   "year": 2005
+ },
+ {
+  "part": "Part 5 · A model that is wrong",
+  "cite": "Papadopoulos et al. 2002",
+  "url": "https://doi.org/10.1007/3-540-36755-1_29",
+  "title": "Inductive Confidence Machines for Regression",
+  "venue": "ECML 2002, Lecture Notes in Computer Science",
+  "year": 2002,
+  "authors": "Harris Papadopoulos, Kostas Proedrou, Volodya Vovk, Alex Gammerman"
  },
  {
   "part": "Part 5 · A model that is wrong",
@@ -961,5 +1006,59 @@
   "venue": "Journal of the American Statistical Association",
   "year": 2025,
   "authors": "Robert Lunde, Elizaveta Levina, Ji Zhu"
+ },
+ {
+  "part": "Part 8 · The map",
+  "cite": "Miller & Ting 2019",
+  "url": "https://doi.org/10.21105/joss.01731",
+  "title": "EoN (Epidemics on Networks): a fast, flexible Python package for simulation, analytic approximation, and analysis of epidemics on networks",
+  "venue": "Journal of Open Source Software",
+  "year": 2019,
+  "authors": "Joel Miller, Tony Ting"
+ },
+ {
+  "part": "Part 8 · The map",
+  "cite": "Herman & Usher 2017",
+  "url": "https://doi.org/10.21105/joss.00097",
+  "title": "SALib: An open-source Python library for Sensitivity Analysis",
+  "venue": "Journal of Open Source Software",
+  "year": 2017,
+  "authors": "Jon Herman, Will Usher"
+ },
+ {
+  "part": "Part 8 · The map",
+  "cite": "Tejero-Cantero et al. 2020",
+  "url": "https://doi.org/10.21105/joss.02505",
+  "title": "sbi: A toolkit for simulation-based inference",
+  "venue": "Journal of Open Source Software",
+  "year": 2020,
+  "authors": "Alvaro Tejero-Cantero, Jan Boelts, Michael Deistler, Jan-Matthis Lueckmann et al."
+ },
+ {
+  "part": "Part 8 · The map",
+  "cite": "Phan et al. 2019",
+  "url": "https://arxiv.org/abs/1912.11554",
+  "title": "Composable Effects for Flexible and Accelerated Probabilistic Programming in NumPyro",
+  "venue": "arXiv preprint",
+  "year": 2019,
+  "authors": "Du Phan, Neeraj Pradhan, Martin Jankowiak"
+ },
+ {
+  "part": "Part 8 · The map",
+  "cite": "Fey & Lenssen 2019",
+  "url": "https://arxiv.org/abs/1903.02428",
+  "title": "Fast Graph Representation Learning with PyTorch Geometric",
+  "venue": "ICLR 2019 Workshop on Representation Learning on Graphs and Manifolds",
+  "year": 2019,
+  "authors": "Matthias Fey, Jan Eric Lenssen"
+ },
+ {
+  "part": "Part 8 · The map",
+  "cite": "Taquet et al. 2022",
+  "url": "https://arxiv.org/abs/2207.12274",
+  "title": "MAPIE: an open-source library for distribution-free uncertainty quantification",
+  "venue": "arXiv preprint",
+  "year": 2022,
+  "authors": "Vianney Taquet, Vincent Blot, Thomas Morzadec, Louis Lacombe et al."
  }
 ]

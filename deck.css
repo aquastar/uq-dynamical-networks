@@ -325,3 +325,10 @@ table.map.lifecycle td:first-child{font-size:25px}
 .cols.hubrow{flex:1;min-height:0;gap:34px;align-items:center}
 .cols.hubrow>.viz[data-viz]{flex:1.5;align-self:stretch}
 .cols.hubrow>.paperfig.side{flex:1;min-width:0}
+/* the problem in symbols (one strip above the seven lines) and the literature on one slide */
+.eq.setup .tex{margin-left:26px}.eq.setup .tex:first-child{margin-left:0}.eq.setup .w .tex{margin-left:0}
+table.map.eqs td{padding-top:6px;padding-bottom:6px}
+table.map.lit{font-size:18px}
+table.map.lit td{font-size:18px;line-height:1.32;padding:9px 12px}
+table.map.lit td:first-child{font-family:var(--display);font-size:24px;white-space:nowrap;color:var(--ink)}
+table.map.lit td{color:var(--ink)}table.map.lit th:first-child{width:17%}table.map.lit th{width:27.6%}

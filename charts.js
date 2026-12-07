@@ -11,6 +11,8 @@ window.Charts = (function () {
   const symPath = (role, r) => d3.symbol().type(SYM[role]).size(Math.PI * r * r)();
   const R = {};
   const fmtPct = v => Math.round(100 * v) + "%";
+  // a LaTeX-typeset equation prepared by build_math.py, cloned from the bank in index.html
+  const texBank = id => { const n = document.getElementById(id); return n ? n.outerHTML.replace(/ id="[^"]*"/, "") : ""; };
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const IMG = n => (R.IMG && R.IMG[n]) || ("img/" + n);   // images live in img/; the self-contained artifact inlines them as data URIs
   const svgIn = (parent, w, h) => d3.select(parent).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("preserveAspectRatio", "xMidYMid meet");
@@ -411,7 +413,7 @@ a day, on average`, -60, -90, C.muted, 18);
     const xs = d3.range(0, 40.01, .2); const gauss = (m, s) => xs.map(v => [v, Math.exp(-((v - m) ** 2) / (2 * s * s)) / (s * Math.sqrt(2 * Math.PI))]);
     const L = Layers(f.svg); const cols = [C.blue, C.ink, C.blue]; const layers = cols.map(() => L.add().attr("transform", T(f)));
     const paths = cols.map((col, i) => layers[i].append("path").attr("fill", "none").attr("stroke", col).attr("stroke-width", i === 2 ? 5 : 3.5).attr("stroke-dasharray", i === 0 ? "10 7" : null)); const labels = cols.map((col, i) => layers[i].append("text").attr("font-size", 22).attr("font-weight", 600).attr("fill", col));
-    let m0 = 18, s0 = 5, mz = 26, sz = 3; const st = stats(e, [["k", "weight on the tests: K = σ²<sub>model</sub> / (σ²<sub>model</sub> + σ²<sub>tests</sub>)"], ["m", "combined estimate"], ["s", "give or take"]]);
+    let m0 = 18, s0 = 5, mz = 26, sz = 3; const st = stats(e, [["k", "weight on the tests: " + texBank("tex-kgain")], ["m", "combined estimate"], ["s", "give or take"]]);
     const draw = () => { const sp = 1 / Math.sqrt(1 / s0 ** 2 + 1 / sz ** 2), mp = (m0 / s0 ** 2 + mz / sz ** 2) / (1 / s0 ** 2 + 1 / sz ** 2); const ln = d3.line().x(d => x(d[0])).y(d => y(Math.min(d[1], .2))); [[m0, s0, `predict: the model says about ${m0} ± ${s0}`], [mz, sz, `measure: the tests say about ${mz} ± ${sz}`], [mp, sp, `combine: ${mp.toFixed(1)} ± ${sp.toFixed(1)}, narrower than both`]].forEach(([m, s, t], i) => { paths[i].attr("d", ln(gauss(m, s))); labels[i].attr("x", x(m) + (i === 0 ? -10 : 12)).attr("text-anchor", i === 0 ? "end" : "start").attr("y", y(Math.min(.2, 1 / (s * Math.sqrt(2 * Math.PI)))) - 10).text(t); }); const K = s0 ** 2 / (s0 ** 2 + sz ** 2); st.k.textContent = K.toFixed(2); st.m.textContent = mp.toFixed(1); st.s.textContent = sp.toFixed(1); };
     const c = controls(e); slider(c, "model’s give-or-take σ<sub>model</sub>", 1, 10, .5, s0, v => { s0 = v; draw(); }); slider(c, "tests’ give-or-take σ<sub>tests</sub>", 1, 10, .5, sz, v => { sz = v; draw(); }); draw();
     return { steps: 3, caps: ["Predict: from yesterday, the model says about 18 infected today, give or take 5.", "Measure: the tests come in and say about 26, give or take 3.", "Combine: a weighted average, closer to the more confident source, and narrower than both. That is the whole Kalman filter."], show: k => L.show(k + 1) };

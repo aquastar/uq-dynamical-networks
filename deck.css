@@ -255,4 +255,14 @@ table.map.eqs td.m{font-size:26px;color:var(--blue)}
 .closing .qr .qrsvg{width:150px;height:150px}
 .closing .qr p{font-size:14px!important;max-width:none}
 .nw{white-space:nowrap}
-.step .nw{color:var(--blue)}
+
+/* equations are LaTeX (Computer Modern), drawn by build_math.py as inline SVG; sizes follow the surrounding text */
+.tex{white-space:nowrap;color:var(--blue);font-size:1.07em}
+.tex.in{color:inherit}
+.texsvg{display:inline-block;overflow:visible;fill:currentColor;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round}
+.eq{color:var(--ink);font-size:24px}
+.card p.m{color:var(--ink);font-size:24px;display:flex;align-items:center;gap:16px;margin:6px 0}
+.card p.m b{min-width:86px}.card p.m b.ghost{visibility:hidden}
+table.map.eqs td.m{color:var(--ink)}
+/* running footer, as on conference decks: who and where, beside the slide number */
+.reveal .slide-number::after{content:"Benbrahim · Rashme · Chen   |   Uncertainty Quantification for Dynamical Networks   |   IEEE BigData 2026";font-family:var(--body);font-size:15px;color:#959CA7;margin-left:22px;letter-spacing:0;white-space:nowrap}

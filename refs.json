@@ -135,16 +135,16 @@
   "year": 2020
  },
  {
-  "part": "Part 0 · Photographs, satellite images and maps",
-  "cite": "Aldg692VX 2023",
-  "url": "https://commons.wikimedia.org/wiki/File:Lyon-part-dieu-2023.jpg",
-  "title": "Lyon-part-dieu-2023.jpg: Lyon seen from Fourvière hill (photograph, cropped and resized for the slides)",
-  "venue": "Wikimedia Commons, CC BY-SA 4.0",
-  "authors": "Aldg692VX",
-  "year": 2023
+  "part": "Photographs, portraits, satellite images and maps",
+  "cite": "Prieur 2018",
+  "url": "https://commons.wikimedia.org/wiki/File:H%C3%B4pital_%C3%89douard-Herriot_-_entr%C3%A9e.JPG",
+  "title": "Hôpital Édouard-Herriot, Lyon: the entrance (photograph, cropped and resized for the slides)",
+  "venue": "Wikimedia Commons, CC0",
+  "authors": "Benoît Prieur",
+  "year": 2018
  },
  {
-  "part": "Part 0 · Photographs, satellite images and maps",
+  "part": "Photographs, portraits, satellite images and maps",
   "cite": "Morin 2024",
   "url": "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_at_sunrise_with_trees_in_Seoul.jpg",
   "title": "Cheonggyecheon stream at sunrise with trees in Seoul (photograph, resized for the slides)",
@@ -153,7 +153,7 @@
   "year": 2024
  },
  {
-  "part": "Part 0 · Photographs, satellite images and maps",
+  "part": "Photographs, portraits, satellite images and maps",
   "cite": "NOAA/DMSP 2003",
   "url": "https://commons.wikimedia.org/wiki/File:Northeast_blackout_2003.gif",
   "title": "Northeast blackout 2003: night lights on 13 August and on 14 August at 21:03 EDT (two frames, cropped to the Toronto–Washington corridor)",
@@ -162,13 +162,49 @@
   "year": 2003
  },
  {
-  "part": "Part 0 · Photographs, satellite images and maps",
+  "part": "Photographs, portraits, satellite images and maps",
   "cite": "Natural Earth",
   "url": "https://www.naturalearthdata.com/",
   "title": "Natural Earth 1:110m cultural vectors (country outlines), via world-atlas 2.0.2",
   "venue": "public domain",
   "authors": "Natural Earth",
   "year": 2023
+ },
+ {
+  "part": "Photographs, portraits, satellite images and maps",
+  "cite": "portrait of Thomas Bayes",
+  "url": "https://commons.wikimedia.org/wiki/File:Thomas_Bayes.gif",
+  "title": "Thomas Bayes: the engraved portrait traditionally said to show him; its authenticity is doubted (cropped for the slides)",
+  "venue": "Wikimedia Commons, public domain",
+  "authors": "unknown artist",
+  "year": 1936
+ },
+ {
+  "part": "Photographs, portraits, satellite images and maps",
+  "cite": "ETH-Bibliothek 2008",
+  "url": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Kalman,_Rudolf_E._(1930-2016)-HK_04-01925.jpg",
+  "title": "Rudolf E. Kalman, portrait photograph (cropped for the slides; the crop is shared under the same licence)",
+  "venue": "ETH-Bibliothek Zürich, Bildarchiv, via Wikimedia Commons, CC BY-SA 4.0",
+  "authors": "photographer unknown",
+  "year": 2008
+ },
+ {
+  "part": "Photographs, portraits, satellite images and maps",
+  "cite": "U.S. Census Bureau 2021",
+  "url": "https://commons.wikimedia.org/wiki/File:COVID-19_Vaccine_vial_and_syringe_-_US_Census.jpg",
+  "title": "COVID-19 vaccine vial and syringe (photograph, cropped for the slides)",
+  "venue": "Wikimedia Commons, public domain (U.S. government work)",
+  "authors": "United States Census Bureau",
+  "year": 2021
+ },
+ {
+  "part": "Photographs, portraits, satellite images and maps",
+  "cite": "National Hurricane Center 2022",
+  "url": "https://commons.wikimedia.org/wiki/File:2022_NHC_AL092022_5day_cone_no_line_and_wind.png",
+  "title": "Hurricane Ian, advisory 15, 26 September 2022, 5 PM EDT: forecast track cone with watches, warnings and wind extent (the version of that date in the file's history)",
+  "venue": "NOAA National Hurricane Center, via Wikimedia Commons; public domain (U.S. government work)",
+  "authors": "National Hurricane Center",
+  "year": 2022
  },
  {
   "part": "Part 0 · Why graphs, what UQ is",
@@ -214,6 +250,15 @@
   "venue": "Springer (book)",
   "authors": "T. J. Sullivan",
   "year": 2015
+ },
+ {
+  "part": "Part 0 · Why graphs, what UQ is",
+  "cite": "NHC, Definition of the Track Forecast Cone",
+  "url": "https://www.nhc.noaa.gov/aboutcone.shtml",
+  "title": "Definition of the NHC Track Forecast Cone: circles sized so that two-thirds of the official forecast errors of the previous five years fall inside",
+  "venue": "NOAA National Hurricane Center",
+  "authors": "National Hurricane Center",
+  "year": 2026
  },
  {
   "part": "Part 1 · Luck",
@@ -304,6 +349,15 @@
   "venue": "The Annals of Probability",
   "year": 1990,
   "authors": "P. Massart"
+ },
+ {
+  "part": "Part 2 · Numbers we don’t know",
+  "cite": "Bayes 1763",
+  "url": "https://doi.org/10.1098/rstl.1763.0053",
+  "title": "An essay towards solving a problem in the doctrine of chances",
+  "venue": "Philosophical Transactions of the Royal Society of London",
+  "year": 1763,
+  "authors": "Thomas Bayes, communicated by Richard Price"
  },
  {
   "part": "Part 2 · Numbers we don’t know",

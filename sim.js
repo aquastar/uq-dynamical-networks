@@ -17,9 +17,9 @@ window.Sim = (function () {
       ward.pos = nodes.map(n => [(n.x - x0) / (x1 - x0), (n.y - y0) / (y1 - y0)]);
     }
   };
-  S.ROLE = ["#2563EB", "#16A34A", "#EA580C", "#9CA3AF"];
+  S.ROLE = ["#2B5C9E", "#2E7D4F", "#F76902", "#9A968C"];
   S.ROLE_NAME = ["patient", "nurse", "doctor", "admin"];
-  S.STATE = { 0: "#E5E7EB", 1: "#DC2626", 2: "#F59E0B" };
+  S.STATE = { 0: "#DEDACF", 1: "#D12F2A", 2: "#F59E0B" };
   // Discrete-day SIR. Returns {cum: cases-so-far per day, s: final state}. onDay(t, state) is called before each step.
   S.sir = function (beta, gamma, src, T, vacc, onDay) {
     const N = S.N, nb = S.nb, s = new Uint8Array(N);

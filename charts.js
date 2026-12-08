@@ -138,7 +138,7 @@ window.Charts = (function () {
       gX.attr("transform", `translate(8,330) scale(${205 / XW})`);
       T(capBig, inst).style("opacity", big ? 1 : 0); T(legend, inst).style("opacity", big ? 0 : 1); T(capPh, inst).style("opacity", big ? 0 : 1); };
     lay(0, true);
-    return { steps: 5, caps: ["A real place. The ward in this tutorial is a short-stay geriatric unit of a university hospital in Lyon, France; the data are four days there, 6 to 10 December 2010.", "29 patients (circles), tracked by proximity badges for four days.", "27 nurses (squares), 11 doctors (diamonds), 8 admin staff (triangles). 75 people. The bigger the mark, the more contacts.", `An edge: at least five minutes face to face. ${Sim.W.n_edges} contacts, ${Sim.W.mean_contacts} per person. Nurses are the hub: patients met nurses thirty times more often than each other.`, "One person starts every outbreak in Parts 0 to 6. Watch what happens to them."],
+    return { steps: 5, caps: ["A real place. The ward in this tutorial is a short-stay geriatric unit of a university hospital in Lyon, France; the data are four days there, 6 to 10 December 2010.", "29 patients (circles), tracked by proximity badges for four days.", "27 nurses (squares), 11 doctors (diamonds), 8 admin staff (triangles). 75 people. The bigger the mark, the more contacts.", `An edge: at least five minutes face to face. ${Sim.W.n_edges} contacts, ${Sim.W.mean_contacts} per person. Nurses are the hub: patients met nurses thirty times more often than each other.`, "One person starts every outbreak in Parts 1 to 6: patient zero. Everything today happens on this graph."],
       show: k => { lay(k); w.nodes.style("transition", "opacity .5s").style("opacity", i => (k >= 2 || (k >= 1 && Sim.W.roles[i] === 0)) ? 1 : 0); w.edges.style("transition", "opacity .8s").style("opacity", k >= 3 ? 1 : 0); L.show(k >= 4 ? 1 : 0); } };
   };
 
@@ -242,14 +242,14 @@ window.Charts = (function () {
   // 0 · ladder
   R.ladder = (e, D) => {
     const lit = +e.dataset.lit || 0; const small = e.classList.contains("ladder-corner"); const DV = !!e.closest(".op-right, .ct-right");
-    const names = ["Luck", "Numbers we don’t know", "A graph we don’t fully know", "What we can’t see", "A model that is wrong"], subs = lit === 8 ? ["the tool: simulate, report quantiles", "the tool: a posterior, then sensitivity", "the tool: a band over plausible graphs", "the tool: a particle or ensemble filter", "the tool: conformal calibration, three lines"] : ["who coughs on whom. Aleatoric: no measurement removes it.", "how contagious, how long infectious", "contacts the badges never recorded", "30% tested, and tests miss cases", "reality is not the simulator"];
+    const names = ["Sampling", "Parameter inference", "Graph uncertainty", "Data assimilation", "Calibration"], subs = lit === 8 ? ["luck: simulate, report quantiles", "unknown numbers: a posterior, then sensitivity", "a partly known graph: a band over graphs", "what we can’t see: a particle or ensemble filter", "a wrong model: conformal, three lines"] : ["luck: who coughs on whom. No measurement removes it.", "numbers we don’t know: how contagious, how long", "a graph we don’t fully know: missed contacts", "what we can’t see: 30% tested, tests miss cases", "a model that is wrong: reality is not the simulator"];
     const w = small ? 250 : lit === 8 ? 860 : 1100, h = small ? 250 : 560, s = small ? .42 : 1;
     const svg = svgIn(e, w, h); const g = svg.append("g").attr("transform", `scale(${s})`);
     g.append("line").attr("x1", 70).attr("x2", 70).attr("y1", 20).attr("y2", 540).attr("stroke", C.ink).attr("stroke-width", 7); g.append("line").attr("x1", 200).attr("x2", 200).attr("y1", 20).attr("y2", 540).attr("stroke", C.ink).attr("stroke-width", 7);
     const rungs = [];
-    for (let k = 0; k < 5; k++) { const y = 480 - k * 105, on = k + 1 === lit, done = k + 1 < lit; const gg = g.append("g"); gg.append("line").attr("x1", 70).attr("x2", 200).attr("y1", y).attr("y2", y).attr("stroke", on ? C.orange : done ? C.blue : C.light).attr("stroke-width", 16).attr("stroke-linecap", "round"); if (!small) { gg.append("text").attr("x", 250).attr("y", y + 12).attr("font-size", DV ? 66 : 58).attr("font-family", F.disp).attr("font-weight", 800).attr("fill", on ? C.orange : done ? C.blue : lit === 0 ? C.ink : C.light).text(k + 1); if (on) gg.append("path").attr("d", `M206,${y - 15}L234,${y}L206,${y + 15}Z`).attr("fill", C.orange); gg.append("text").attr("x", 312).attr("y", y - 4).attr("font-size", DV ? 38 : 34).attr("font-family", F.disp).attr("font-weight", on ? 700 : 600).attr("fill", on || done || lit === 0 ? C.ink : C.muted).text(names[k]); gg.append("text").attr("x", 312).attr("y", y + 26).attr("font-size", DV ? 28 : 21).attr("fill", C.muted).text(subs[k]); } rungs.push(gg); }
+    for (let k = 0; k < 5; k++) { const y = 480 - k * 105, on = k + 1 === lit, done = k + 1 < lit; const gg = g.append("g"); gg.append("line").attr("x1", 70).attr("x2", 200).attr("y1", y).attr("y2", y).attr("stroke", on ? C.orange : done ? C.blue : C.light).attr("stroke-width", 16).attr("stroke-linecap", "round"); if (!small) { gg.append("text").attr("x", 222).attr("y", y + 10).attr("font-size", DV ? 46 : 40).attr("font-family", F.disp).attr("font-weight", 800).attr("fill", on ? C.orange : done ? C.blue : lit === 0 ? C.ink : C.light).text("G" + (k + 1)); gg.append("text").attr("x", 312).attr("y", y - 4).attr("font-size", DV ? 38 : 34).attr("font-family", F.disp).attr("font-weight", on ? 700 : 600).attr("fill", on || done || lit === 0 ? C.ink : C.muted).text(names[k]); gg.append("text").attr("x", 312).attr("y", y + 26).attr("font-size", DV ? 28 : 21).attr("fill", C.muted).text(subs[k]); } rungs.push(gg); }
     if (!small) { g.append("text").attr("transform", "rotate(-90)").attr("x", -480).attr("y", 38).attr("font-size", DV ? 24 : 19).attr("fill", C.grey).attr("text-anchor", "middle").text("aleatoric"); g.append("text").attr("transform", "rotate(-90)").attr("x", -270).attr("y", 38).attr("font-size", DV ? 24 : 19).attr("fill", C.grey).attr("text-anchor", "middle").text("epistemic"); }
-    if (!small && (lit === 6 || lit === 7)) g.append("text").attr("x", 1090).attr("y", 56).attr("text-anchor", "end").attr("font-size", DV ? 30 : 22).attr("font-weight", 700).attr("fill", C.orange).text(lit === 6 ? "all five rungs, run backwards" : "all five rungs, then decide");
+    if (!small && (lit === 6 || lit === 7)) g.append("text").attr("x", 1090).attr("y", 56).attr("text-anchor", "end").attr("font-size", DV ? 30 : 22).attr("font-weight", 700).attr("fill", C.orange).text(lit === 6 ? "G6: all five rungs, run backwards" : "G7: all five rungs, then decide");
     if (small || lit) return null;
     return { steps: 5, caps: ["Rung 1: luck. Who coughs on whom. Nothing you measure removes it.", "Rung 2: two numbers we don’t know. How contagious, how long.", "Rung 3: the graph itself. The badges missed a third of the contacts.", "Rung 4: we only see the tested. Who is infected right now?", "Rung 5: the model is wrong, like every model. We climb from the bottom: Parts 1 to 5 are the rungs, Parts 6 and 7 use all five, Part 8 is the map."],
       show: k => rungs.forEach((r, i) => r.style("transition", "opacity .5s").style("opacity", i <= k ? 1 : .5)) };
@@ -735,7 +735,7 @@ a day, on average`, -60, -90, C.muted, 18);
     const row = el("div", "fourq two records"); e.appendChild(row);
     const card = (k, h, a, src, labels) => { const p = el("div", "fq"); row.appendChild(p); const txt = el("div", "txt"); p.appendChild(txt); txt.appendChild(el("p", "k", k)); txt.appendChild(el("h3", null, h)); txt.appendChild(el("p", "a", a)); const fig = el("div", "figbox"); p.appendChild(fig); if (labels) fig.appendChild(el("div", "lab", labels.map(s => `<span>${s}</span>`).join(""))); const im = el("img"); im.src = IMG(src); im.alt = ""; fig.appendChild(im); return p; };
     const P = [
-      card("Failures · the 2003 blackout", "Night lights, the evening before and the evening of", "One line sagged into a tree in Ohio on 14 August 2003; an hour later the cascade took minutes to reach Toronto and New York: 50 million people without power.", "blackout_pair.jpg", ["13 August 2003", "14 August, 21:03"]),
+      card("Failures · the 2003 blackout", "Night lights, the evening before and the evening of", "One line sagged into a tree in Ohio on 14 August 2003; an hour later the cascade took minutes to reach Toronto and New York.", "blackout_pair.jpg", ["13 August 2003", "14 August, 21:03"]),
       card("Rumours · the COVID infodemic", "Who posted about COVID, day by day", "Early 2020, three platforms. Cinelli et al. fitted the growth like an epidemic and read off an R₀ per platform: a rumour spreads the way a virus does, through who follows whom.", "cinelli_fig2_top.png")];
     return { steps: 2, caps: ["The drawings on the last slide were sketches. This is the record behind one of them, and it looks like the sketch: a cascade that takes a region at once.", "And the record behind another: three platforms, three curves, each climbing like an outbreak, with a reproduction number read off the fit. Same shape as the ward’s case counts, which is why the same tools will apply."],
       show: k => P.forEach((p, i) => p.classList.toggle("on", i <= k)) };
@@ -751,22 +751,23 @@ a day, on average`, -60, -90, C.muted, 18);
       l.append("text").attr("x", x + 18).attr("y", y + 64).attr("font-size", 25).attr("font-weight", 700).attr("font-family", F.disp).attr("fill", C.ink).text(title);
       sub.forEach((s, i) => l.append("text").attr("x", x + 18).attr("y", y + 92 + i * 24).attr("font-size", 19).attr("fill", C.muted).text(s)); };
     // beat 0: the five unknowns, stacked as the ladder stacks them
-    const l0 = L.add(); const names = ["Luck", "Numbers we don’t know", "A graph we don’t fully know", "What we can’t see", "A model that is wrong"];
-    l0.append("text").attr("x", 0).attr("y", 24).attr("font-size", 17).attr("font-family", F.mono).attr("letter-spacing", 1.5).attr("fill", C.blue).text("FIVE PLACES UNCERTAINTY GETS IN · PARTS 1 TO 5");
+    const l0 = L.add(); const names = ["Sampling", "Parameter inference", "Graph uncertainty", "Data assimilation", "Calibration"], plain = ["luck", "numbers we don’t know", "a graph we don’t fully know", "what we can’t see", "a model that is wrong"];
+    l0.append("text").attr("x", 0).attr("y", 24).attr("font-size", 17).attr("font-family", F.mono).attr("letter-spacing", 1.5).attr("fill", C.blue).text("FIVE PLACES UNCERTAINTY GETS IN · G1 TO G5");
     names.forEach((n, k) => { const y = 500 - k * 94; l0.append("rect").attr("x", 0).attr("y", y - 36).attr("width", 352).attr("height", 64).attr("rx", 12).attr("fill", C.paper).attr("stroke", "#C5D1E3").attr("stroke-width", 1.5);
-      l0.append("text").attr("x", 22).attr("y", y + 10).attr("font-size", 34).attr("font-weight", 800).attr("font-family", F.disp).attr("fill", C.ink).text(k + 1);
-      l0.append("text").attr("x", 62).attr("y", y + 6).attr("font-size", 21).attr("font-weight", 600).attr("font-family", F.disp).attr("fill", C.ink).text(n); });
+      l0.append("text").attr("x", 18).attr("y", y + 6).attr("font-size", 28).attr("font-weight", 800).attr("font-family", F.disp).attr("fill", C.ink).text("G" + (k + 1));
+      l0.append("text").attr("x", 76).attr("y", y - 8).attr("font-size", 22).attr("font-weight", 600).attr("font-family", F.disp).attr("fill", C.ink).text(n);
+      l0.append("text").attr("x", 76).attr("y", y + 15).attr("font-size", 17).attr("fill", C.muted).text(plain[k]); });
     // beat 1: the model and the band
-    const l1 = L.add(); arrow(l1, "M358,300 L400,300"); card(l1, 404, 190, 262, 190, "the model · Part 1", "Graph + dynamics", ["who meets whom, and what", "spreads on it: one simulator,", "every unknown pushed in"]);
+    const l1 = L.add(); arrow(l1, "M358,300 L400,300"); card(l1, 404, 190, 262, 190, "the model · U1 · U2", "Graph + dynamics", ["who meets whom, and what", "spreads on it: one simulator,", "every unknown pushed in"]);
     arrow(l1, "M668,300 L700,300"); card(l1, 704, 190, 300, 190, "the forecast", "A band, not a number", ["how many, who, when: each", "as a spread of outcomes, with", "a 90% range we can be held to"]);
     // beat 2: the check, and the calibration loop back to the band
-    const l2 = L.add(); arrow(l2, "M1010,300 L1046,300"); card(l2, 1050, 190, 240, 190, "the check", "Coverage · width", ["did the band hold what", "happened, and how wide", "was it? Every part."], true);
-    arrow(l2, "M1170,186 C1170,110 854,110 854,186", "orange", true); l2.append("text").attr("x", 1032).attr("y", 128).attr("text-anchor", "middle").attr("font-size", 18).attr("font-weight", 600).attr("fill", C.orange).text("if it fails: calibrate, run again · Part 5");
+    const l2 = L.add(); arrow(l2, "M1010,300 L1046,300"); card(l2, 1050, 190, 240, 190, "the check · U6", "Coverage · width", ["did the band hold what", "happened, and how wide", "was it? Every part."], true);
+    arrow(l2, "M1170,186 C1170,110 854,110 854,186", "orange", true); l2.append("text").attr("x", 1032).attr("y", 128).attr("text-anchor", "middle").attr("font-size", 18).attr("font-weight", 600).attr("fill", C.orange).text("if it fails: calibrate, run again · G5");
     // beat 3: the decision, and the machine run backwards
-    const l3 = L.add(); arrow(l3, "M1170,384 L1170,410"); card(l3, 704, 414, 586, 124, "the decision · Part 7", "Optimise against the band", ["the doses, the plan, whom to test next:", "chosen with the whole spread in view, not its middle"]);
+    const l3 = L.add(); arrow(l3, "M1170,384 L1170,410"); card(l3, 704, 414, 586, 124, "the decision · U7 · G7", "Optimise against the band", ["the doses, the plan, whom to test next:", "chosen with the whole spread in view, not its middle"]);
     arrow(l3, "M722,384 C684,425 600,505 362,470", "blue", true); l3.append("text").attr("x", 520).attr("y", 512).attr("text-anchor", "middle").attr("font-size", 18).attr("font-weight", 600).attr("fill", C.blue).text("the same machine backwards:");
-    l3.append("text").attr("x", 520).attr("y", 536).attr("text-anchor", "middle").attr("font-size", 18).attr("font-weight", 600).attr("fill", C.blue).text("from the picture to who started it · Part 6");
-    return { steps: 4, caps: ["Five things we do not know, one rung each. Every one of them is a random variable we can push through the model.", "Push all five through the model, the graph and the dynamics together, and out comes a band, not a number.", "Then the check, at the end of every part: did the band hold what happened, and how wide was it? If it fails, calibrate and run again.", "A band is a decision input: optimise against it. And the same machine runs backwards, from today’s picture to who started it. That is the whole tutorial, on one slide."],
+    l3.append("text").attr("x", 520).attr("y", 536).attr("text-anchor", "middle").attr("font-size", 18).attr("font-weight", 600).attr("fill", C.blue).text("from the picture to who started it · U3 · G6");
+    return { steps: 4, caps: ["Five things we do not know, G1 to G5. Writing each of them as a random variable is the first stage of the lifecycle, U1.", "Push all five through the model, U2, the graph and the dynamics together, and out comes a band, not a number.", "Then the check, at the end of every part: did the band hold what happened, and how wide was it? If it fails, calibrate and run again: U6.", "A band is a decision input: optimise against it, U7. And the same machine runs backwards, from today’s picture to who started it, U3. That is the whole tutorial, on one slide."],
       show: k => L.show(k + 1) };
   };
 
@@ -884,6 +885,68 @@ a day, on average`, -60, -90, C.muted, 18);
     return { steps: 3, caps: [], show: k => { panels.forEach((p, i) => p.classList.toggle("on", i <= k)); if (cap) { cap.style.transition = reduce() ? "none" : "opacity .4s"; cap.style.opacity = k >= 2 ? 1 : 0; } } };
   };
 
+  // Part 0 · the lifecycle, one stage per press. The seven cards and the summary table are written in index.html
+  // (their equations are typeset by build_math.py); this only moves the spotlight. The last press is the summary.
+  R.lifecycle = (e, D) => {
+    const rail = [...e.querySelectorAll(".lc-rail li")], cards = [...e.querySelectorAll(".lc-card")], n = cards.length;
+    return { steps: n + 1, caps: [], show: k => { e.classList.toggle("sum", k >= n); rail.forEach((li, i) => { li.classList.toggle("on", i === k); li.classList.toggle("done", i < k); }); cards.forEach((c, i) => c.classList.toggle("on", i === k)); } };
+  };
+
+  // Part 0 · the agenda and the bridge: seven graph problems (G1..G7, one per part) on the left, the seven stages of the
+  // UQ lifecycle (U1..U7) on the right, and the links between them
+  R.bridge = (e, D) => {
+    const f = frame(e, 1300, 560, { l: 10, r: 10, t: 6, b: 6 }); const g = f.g; const L = Layers(g); f.svg.style("--halo", "transparent");
+    const Gs = [["Sampling", "luck: how big will it get?", "Part 1 · 10 min"], ["Parameter inference", "numbers we don’t know: how contagious?", "Part 2 · 12 min"], ["Graph uncertainty", "a graph we don’t fully know", "Part 3 · 9 min"], ["Data assimilation", "what we can’t see: who is infected now?", "Part 4 · 14 min"], ["Calibration", "a model that is wrong", "Part 5 · 13 min"], ["Source inference", "running it backwards: who started it?", "Part 6 · 11 min"], ["Decision under risk", "deciding anyway: whom to vaccinate?", "Part 7 · 12 min"]];
+    const Us = [["Representation", "write every unknown as a random variable"], ["Propagation", "push the unknowns through the model"], ["Inverse", "learn the unknowns from data"], ["Sensitivity", "which unknown matters most?"], ["Sequential", "update as data stream in"], ["Distribution-free", "fix a band you cannot trust, and score it"], ["Risk", "act while still unsure"]];
+    const links = [[0, 1], [1, 2], [1, 3], [2, 0], [3, 4], [4, 5], [5, 2], [6, 6]];
+    const Y = k => 74 + k * 72, GX = 0, GW = 560, UX = 820, UW = 480, BH = 60;
+    const head = (l, x, t) => l.append("text").attr("x", x).attr("y", 24).attr("font-size", 16).attr("font-family", F.mono).attr("font-weight", 600).attr("letter-spacing", 1.6).attr("fill", C.muted).text(t);
+    const box = (l, x, w, k, lab, name, sub, right, accent) => { const y = Y(k);
+      l.append("rect").attr("x", x).attr("y", y - BH / 2).attr("width", w).attr("height", BH).attr("rx", 8).attr("fill", accent ? C.blueSoft : "#F2EFE8");
+      l.append("text").attr("x", x + 18).attr("y", y + 10).attr("font-size", 30).attr("font-family", F.disp).attr("fill", accent ? C.blue : C.ink).text(lab);
+      l.append("text").attr("x", x + 82).attr("y", y - 4).attr("font-size", 24).attr("font-family", F.disp).attr("fill", C.ink).text(name);
+      l.append("text").attr("x", x + 82).attr("y", y + 20).attr("font-size", 17).attr("fill", C.muted).text(sub);
+      if (right) l.append("text").attr("x", x + w - 16).attr("y", y - 4).attr("text-anchor", "end").attr("font-size", 16).attr("fill", C.muted).text(right); };
+    const l0 = L.add(); head(l0, GX, "GRAPH PROBLEMS · FIVE PLACES UNCERTAINTY GETS IN"); Gs.slice(0, 5).forEach((d, k) => box(l0, GX, GW, k, "G" + (k + 1), d[0], d[1], d[2]));
+    const l1 = L.add(); Gs.slice(5).forEach((d, k) => box(l1, GX, GW, k + 5, "G" + (k + 6), d[0], d[1], d[2])); l1.append("line").attr("x1", GX).attr("x2", GX + GW).attr("y1", (Y(4) + Y(5)) / 2).attr("y2", (Y(4) + Y(5)) / 2).attr("stroke", C.grey).attr("stroke-width", 1.5).attr("stroke-dasharray", "5 5");
+    const l2 = L.add(); head(l2, UX, "UQ STAGES · THE LIFECYCLE"); Us.forEach((d, k) => box(l2, UX, UW, k, "U" + (k + 1), d[0], d[1], null, true));
+    const l3 = L.add(); links.forEach(([a, b]) => { const x0 = GX + GW + 8, x1 = UX - 8, y0 = Y(a), y1 = Y(b), mx = (x0 + x1) / 2;
+      l3.append("path").attr("d", `M${x0},${y0} C${mx},${y0} ${mx},${y1} ${x1},${y1}`).attr("fill", "none").attr("stroke", C.blue).attr("stroke-width", 3.5).attr("stroke-opacity", .8);
+      l3.append("circle").attr("cx", x0).attr("cy", y0).attr("r", 6).attr("fill", C.blue); l3.append("circle").attr("cx", x1).attr("cy", y1).attr("r", 6).attr("fill", C.blue); });
+    return { steps: 4, caps: ["Five places uncertainty gets into a forecast on a network, each named by the technique that answers it. They are the five unknowns of the opening: chance, a rate, the graph, the state, the model.", "Then two problems that use all five: run the model backwards to find the source, and decide while still unsure. Seven graph problems, Parts 1 to 7; Part 8 is the map.", "On the right, the lifecycle you just walked: the seven stages of uncertainty quantification, in the textbook’s order.", "They are one list. Every graph problem is a UQ stage carried out on a network, and every stage is used at least once today. The labels stay on the slides all day: G for the problem, U for the stage."],
+      show: k => L.show(k + 1) };
+  };
+
+  // Esc (or O, or the corner button) lays every slide out on one screen, grouped by part: click a slide, or move with the
+  // arrow keys and press Enter. The pictures are img/tNN.jpg, made by build_thumbs.py; without them a cell shows its title.
+  R.overview = () => {
+    if (R.PRINT || document.getElementById("allslides") || !window.Reveal) return;
+    const secs = [...document.querySelectorAll(".reveal .slides > section")]; const titleOf = s => { const h = s.querySelector("h1, h2"); return h ? [...h.childNodes].filter(n => !(n.classList && n.classList.contains("live"))).map(n => n.textContent).join("").replace(/\s+/g, " ").trim() : ""; };
+    const ov = el("div"); ov.id = "allslides"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "All slides");
+    ov.appendChild(el("div", "as-head", "<b>All slides</b><span>click a slide, or move with the arrow keys and press Enter · Esc closes</span>"));
+    let part = null, grid = null; const cells = [];
+    secs.forEach((s, i) => { const eb = s.querySelector(".eyebrow"), m = eb && eb.textContent.match(/Part (\d)/), p = i === 0 ? "open" : m ? m[1] : part, t = titleOf(s);
+      if (p !== part) { part = p; ov.appendChild(el("h3", "as-part", p === "open" ? "Opening" : p === "0" ? "Part 0 · Why it matters, and what uncertainty quantification is" : p === "8" ? "Part 8 · The map" : `Part ${p} · ${t}`)); grid = el("div", "as-grid"); ov.appendChild(grid); }
+      const c = el("button", "as-cell"); c.type = "button"; const box = el("span", "as-thumb"), im = el("img"); im.alt = ""; im.dataset.src = IMG(`t${String(i + 1).padStart(2, "0")}.jpg`); im.onerror = () => c.classList.add("noimg"); box.appendChild(im); const fb = el("span", "as-fallback"); fb.textContent = t; box.appendChild(fb); c.appendChild(box);
+      const cap = el("span", "as-cap"), num = el("b"); num.textContent = i + 1; const tt = el("span"); tt.textContent = t; cap.appendChild(num); cap.appendChild(tt); c.appendChild(cap); c.addEventListener("click", () => { hide(); Reveal.slide(i); }); grid.appendChild(c); cells.push(c); });
+    document.body.appendChild(ov);
+    const btn = el("button", "as-open", '<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z" fill="currentColor"/></svg>'); btn.type = "button"; btn.title = "All slides (Esc or O)"; btn.setAttribute("aria-label", "All slides"); btn.addEventListener("click", () => show()); document.body.appendChild(btn);
+    let sel = 0;
+    const pick = (i, scroll) => { sel = Math.max(0, Math.min(cells.length - 1, i)); cells.forEach((c, j) => c.classList.toggle("sel", j === sel)); cells[sel].focus({ preventScroll: true }); if (scroll) cells[sel].scrollIntoView({ block: "nearest" }); };
+    function show() { ov.querySelectorAll("img[data-src]").forEach(im => { im.src = im.dataset.src; im.removeAttribute("data-src"); }); const cur = Reveal.getIndices().h; cells.forEach((c, j) => c.classList.toggle("cur", j === cur)); ov.hidden = false; btn.hidden = true; pick(cur, false); cells[cur].scrollIntoView({ block: "center" }); }
+    function hide() { ov.hidden = true; btn.hidden = false; const r = document.querySelector(".reveal"); if (r) r.focus(); }
+    const row = dir => { const a = cells[sel].getBoundingClientRect(); let best = -1, bd = 1e9; cells.forEach((c, j) => { const b = c.getBoundingClientRect(); const dy = (b.top - a.top) * dir; if (dy < 8) return; const d = dy * 3 + Math.abs(b.left - a.left); if (d < bd) { bd = d; best = j; } }); return best < 0 ? sel : best; };
+    window.addEventListener("keydown", ev => {
+      const t = ev.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || "") || t.isContentEditable), plain = !ev.ctrlKey && !ev.metaKey && !ev.altKey;
+      if (ov.hidden) { if (plain && !typing && (ev.key === "Escape" || ev.key === "o" || ev.key === "O")) { ev.preventDefault(); ev.stopImmediatePropagation(); show(); } return; }
+      if (!plain) return; ev.stopImmediatePropagation();
+      const k = ev.key; if (k === "Tab") return; ev.preventDefault();
+      if (k === "Escape" || k === "o" || k === "O") hide(); else if (k === "Enter" || k === " ") { const i = sel; hide(); Reveal.slide(i); }
+      else if (k === "ArrowRight") pick(sel + 1, true); else if (k === "ArrowLeft") pick(sel - 1, true); else if (k === "ArrowDown") pick(row(1), true); else if (k === "ArrowUp") pick(row(-1), true); else if (k === "Home") pick(0, true); else if (k === "End") pick(cells.length - 1, true);
+    }, true);
+    R.grid = { show, hide, isOpen: () => !ov.hidden };
+  };
+
   R.mount = (section, D) => {
     section.querySelectorAll("[data-viz]").forEach(e => {
       if (mounted.has(e)) return;
@@ -896,7 +959,7 @@ a day, on average`, -60, -90, C.muted, 18);
     R.sync(section);
   };
   // <span data-num="fig8.rep.coverage"> gets the number from data.json, so captions never go stale
-  R.fill = (root, D) => { root.querySelectorAll("img[data-img]").forEach(im => { if (!im.getAttribute("src")) im.src = IMG(im.dataset.img); }); const X = Object.assign({}, D); X.fig2 = Object.assign({ dieout_pct: Math.round(100 * D.fig2.p_dieout), big_width: D.fig2.big_hi - D.fig2.big_lo, big_inside_pct: (() => { const big = (D.fig2.finals || []).filter(v => v >= 15); return big.length ? Math.round(100 * big.filter(v => v >= D.fig2.big_lo && v <= D.fig2.big_hi).length / big.length) : 90; })() }, D.fig2); X.fig4 = Object.assign({ cov_pct: Math.round(100 * D.fig4.coverage) }, D.fig4); X.fig10 = Object.assign({ conf_width_r: Math.round(D.fig10.conf_width) }, D.fig10);
+  R.fill = (root, D) => { root.querySelectorAll("img[data-img]").forEach(im => { if (!im.getAttribute("src")) im.src = IMG(im.dataset.img); }); const X = Object.assign({}, D); X.fig2 = Object.assign({ dieout_pct: Math.round(100 * D.fig2.p_dieout), big_width: D.fig2.big_hi - D.fig2.big_lo, big_inside_pct: (() => { const big = (D.fig2.finals || []).filter(v => v >= 15); return big.length ? Math.round(100 * big.filter(v => v >= D.fig2.big_lo && v <= D.fig2.big_hi).length / big.length) : 90; })() }, D.fig2); X.fig4 = Object.assign({ cov_pct: Math.round(100 * D.fig4.coverage) }, D.fig4); X.fig10 = Object.assign({ conf_width_r: Math.round(D.fig10.conf_width) }, D.fig10); { const c95 = Object.entries(D.hub || {}).filter(([n]) => n !== "COVIDhub-ensemble").map(([, v]) => v[0]); const nc = c95.filter(v => Math.abs(v - .95) <= .05).length; X.hubx = { n: c95.length, lo: Math.round(100 * Math.min(...c95)), hi: Math.round(100 * Math.max(...c95)), close: ["none", "one", "two", "three", "four", "five", "six"][nc] || nc }; }
     root.querySelectorAll("[data-num]").forEach(sp => { const v = sp.dataset.num.split(".").reduce((o, k) => (o == null ? o : o[k]), X); if (v != null) sp.textContent = v; });
     const q = root.getElementById && root.getElementById("p5q"), R8 = D.fig8 && D.fig8.rep; if (q && R8) q.textContent = R8.coverage < 88 ? `“Part 4’s filter said 90% and delivered ${R8.coverage}%. Can we fix the band without touching the model?”` : `“Part 4’s filter kept its promise. Most models don’t: they say 90% and deliver less. Can we fix a band without touching the model?”`; };
   R.showAll = (section) => { section.querySelectorAll("[data-viz]").forEach(e => { const v = mounted.get(e); if (!v) return; const kk = v.steps - 1; e.__k = kk; v.show(kk); const cap = section.querySelector(".cap"); if (cap && v.caps && v.caps.length) { cap.__want = v.caps[kk] || ""; cap.textContent = cap.__want; cap.style.opacity = 1; } }); };

@@ -10,8 +10,13 @@ One hospital ward, one outbreak, seven questions. Every figure is drawn live in 
 from one simulation on a real contact network, and every part ends with the same test:
 did the band contain what happened, and how wide was it?
 
-Keys: `→` advances one idea at a time, `S` opens the speaker notes, `F` is fullscreen,
-`?print-pdf` on the URL gives a printable version.
+The opening is facts before methods: what it cost when a power grid, a shipping lane, a social network
+and an epidemic surprised the people forecasting them. Then the UQ lifecycle, one stage at a time
+(U1 to U7, each with the problem it solves and its one line), and the agenda: seven graph problems
+(G1 to G7, one per part), each linked to the lifecycle stage that answers it.
+
+Keys: `→` advances one idea at a time, `Esc` or `O` shows every slide on one screen (click one to jump),
+`S` opens the speaker notes, `F` is fullscreen, `?print-pdf` on the URL gives a printable version.
 
 ## What is in this repository
 
@@ -19,6 +24,7 @@ Keys: `→` advances one idea at a time, `S` opens the speaker notes, `F` is ful
 |---|---|
 | `index.html`, `deck.css`, `charts.js`, `sim.js` | The deck. reveal.js slides; `charts.js` draws every figure; `sim.js` runs the small in-browser simulations. |
 | `build_math.py` | Typesets every equation in LaTeX style. An equation is written once as `<span class="tex" data-tex="...">`; the script draws it with matplotlib's Computer Modern fonts as inline SVG, so the deck needs no TeX, MathJax or network. Run it after editing any `data-tex`. |
+| `build_thumbs.py` | Makes the pictures of the all-slides grid (`img/t01.jpg`, ...) by opening the deck in a headless browser. Run it after adding, removing, reordering or redrawing slides. |
 | `data.json` | Every number the deck shows, produced by the pipeline below. Nothing on a slide is typed in by hand. |
 | `vendor/` | reveal.js 5.1, D3 7.9 and the two typefaces (Source Sans 3, and ET Book for titles, MIT licence in `vendor/fonts/`), so the deck works offline. |
 | `img/` | The photographs and paper figures on the slides. Each is credited on its slide and on `refs.html`, with its licence. |

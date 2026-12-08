@@ -55,6 +55,24 @@
  },
  {
   "part": "Part 0 · Why graphs, what UQ is",
+  "cite": "Lloyd’s List estimate, in Bloomberg 2021",
+  "url": "https://www.bloomberg.com/news/articles/2021-03-25/suez-snarl-seen-halting-9-6-billion-a-day-worth-of-ship-traffic",
+  "title": "Suez Snarl Seen Halting $9.6 Billion a Day of Ship Traffic",
+  "venue": "Bloomberg News, 25 March 2021 (reporting Lloyd’s List’s estimate of the goods held up by the grounding of the Ever Given)",
+  "authors": "Bloomberg News",
+  "year": 2021
+ },
+ {
+  "part": "Part 0 · Why graphs, what UQ is",
+  "cite": "Vosoughi, Roy & Aral 2018",
+  "url": "https://doi.org/10.1126/science.aap9559",
+  "title": "The spread of true and false news online",
+  "venue": "Science 359:1146–1151",
+  "authors": "Soroush Vosoughi, Deb Roy, Sinan Aral",
+  "year": 2018
+ },
+ {
+  "part": "Part 0 · Why graphs, what UQ is",
   "cite": "Braess 1968",
   "url": "https://doi.org/10.1007/BF01918335",
   "title": "Über ein Paradoxon aus der Verkehrsplanung",
@@ -279,7 +297,7 @@
   "year": 2026
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Kermack & McKendrick 1927",
   "url": "https://doi.org/10.1098/rspa.1927.0118",
   "title": "A contribution to the mathematical theory of epidemics",
@@ -288,7 +306,7 @@
   "authors": "William Ogilvy Kermack, A. G. McKendrick"
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Pastor-Satorras et al. 2015",
   "url": "https://doi.org/10.1103/RevModPhys.87.925",
   "title": "Epidemic processes in complex networks",
@@ -297,7 +315,7 @@
   "authors": "Romualdo Pastor-Satorras, Claudio Castellano, Piet Van Mieghem, Alessandro Vespignani"
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Newman 2002",
   "url": "https://doi.org/10.1103/physreve.66.016128",
   "title": "Spread of epidemic disease on networks",
@@ -306,7 +324,7 @@
   "authors": "M. E. J. Newman"
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Stehlé et al. 2011",
   "url": "https://doi.org/10.1186/1741-7015-9-87",
   "title": "Simulation of an SEIR infectious disease model on the dynamic contact network of conference attendees",
@@ -315,7 +333,7 @@
   "authors": "Juliette Stehlé, Nicolas Voirin, Alain Barrat, Ciro Cattuto et al."
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Kiss et al. 2017",
   "url": "https://doi.org/10.1007/978-3-319-50806-1",
   "title": "Mathematics of Epidemics on Networks: From Exact to Approximate Models",
@@ -324,7 +342,7 @@
   "year": 2017
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Kitsak et al. 2010",
   "url": "https://doi.org/10.1038/nphys1746",
   "title": "Identification of influential spreaders in complex networks",
@@ -333,7 +351,7 @@
   "authors": "Maksim Kitsak, Lazaros K. Gallos, Shlomo Havlin, Fredrik Liljeros et al."
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Lawyer 2015",
   "url": "https://doi.org/10.1038/srep08665",
   "title": "Understanding the influence of all nodes in a network",
@@ -342,7 +360,7 @@
   "authors": "Glenn Lawyer"
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Karrer & Newman 2010",
   "url": "https://doi.org/10.1103/physreve.82.016101",
   "title": "Message passing approach for general epidemic models",
@@ -351,7 +369,7 @@
   "authors": "Brian Karrer, M. E. J. Newman"
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Dvoretzky, Kiefer & Wolfowitz 1956",
   "url": "https://doi.org/10.1214/aoms/1177728174",
   "title": "Asymptotic Minimax Character of the Sample Distribution Function and of the Classical Multinomial Estimator",
@@ -360,7 +378,7 @@
   "authors": "A. Dvoretzky, J. Kiefer, J. Wolfowitz"
  },
  {
-  "part": "Part 1 · Luck",
+  "part": "Part 1 · G1 Sampling (luck)",
   "cite": "Massart 1990",
   "url": "https://doi.org/10.1214/aop/1176990746",
   "title": "The Tight Constant in the Dvoretzky-Kiefer-Wolfowitz Inequality",
@@ -369,7 +387,7 @@
   "authors": "P. Massart"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Bayes 1763",
   "url": "https://doi.org/10.1098/rstl.1763.0053",
   "title": "An essay towards solving a problem in the doctrine of chances",
@@ -378,7 +396,7 @@
   "authors": "Thomas Bayes, communicated by Richard Price"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Pritchard et al. 1999",
   "url": "https://doi.org/10.1093/oxfordjournals.molbev.a026091",
   "title": "Population growth of human Y chromosomes: a study of Y chromosome microsatellites",
@@ -387,7 +405,7 @@
   "authors": "J. K. Pritchard, M. T. Seielstad, A. Perez-Lezaun, M. W. Feldman"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Beaumont et al. 2002",
   "url": "https://doi.org/10.1093/genetics/162.4.2025",
   "title": "Approximate Bayesian Computation in Population Genetics",
@@ -396,7 +414,7 @@
   "authors": "Mark A Beaumont, Wenyang Zhang, David J Balding"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Dutta et al. 2018",
   "url": "https://doi.org/10.1098/rspa.2018.0129",
   "title": "Bayesian inference of spreading processes on networks",
@@ -405,7 +423,7 @@
   "authors": "Ritabrata Dutta, Antonietta Mira, Jukka-Pekka Onnela"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Kypraios et al. 2017",
   "url": "https://doi.org/10.1016/j.mbs.2016.07.001",
   "title": "A tutorial introduction to Bayesian inference for stochastic epidemic models using Approximate Bayesian Computation",
@@ -414,7 +432,7 @@
   "authors": "Theodore Kypraios, Peter Neal, Dennis Prangle"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Chatha et al. 2024",
   "url": "https://arxiv.org/abs/2412.12967v2",
   "title": "Neural Posterior Estimation for Stochastic Epidemic Modeling",
@@ -423,7 +441,7 @@
   "authors": "Prayag Chatha, Fan Bu, Jeffrey Regier, Evan Snitkin et al."
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Sobol’ 2001",
   "url": "https://doi.org/10.1016/S0378-4754(00)00270-6",
   "title": "Global sensitivity indices for nonlinear mathematical models and their Monte Carlo estimates",
@@ -432,7 +450,7 @@
   "year": 2001
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Hart et al. 2017",
   "url": "https://doi.org/10.1137/16m106193x",
   "title": "Efficient Computation of Sobol' Indices for Stochastic Models",
@@ -441,7 +459,7 @@
   "authors": "J. L. Hart, A. Alexanderian, P. A. Gremaud"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Lu & Borgonovo 2023",
   "url": "https://doi.org/10.1016/j.ejor.2021.11.018",
   "title": "Global sensitivity analysis in epidemiological modeling",
@@ -450,7 +468,7 @@
   "authors": "Xuefei Lu, Emanuele Borgonovo"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Kennedy & O’Hagan 2001",
   "url": "https://doi.org/10.1111/1467-9868.00294",
   "title": "Bayesian Calibration of Computer Models",
@@ -459,7 +477,7 @@
   "authors": "Marc C. Kennedy, Anthony O'Hagan"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Cranmer et al. 2020",
   "url": "https://doi.org/10.1073/pnas.1912789117",
   "title": "The frontier of simulation-based inference",
@@ -468,7 +486,7 @@
   "authors": "Kyle Cranmer, Johann Brehmer, Gilles Louppe"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Biazzo et al. 2022",
   "url": "https://doi.org/10.1038/s41598-022-20898-x",
   "title": "A Bayesian generative neural network framework for epidemic inference problems",
@@ -477,7 +495,7 @@
   "authors": "Indaco Biazzo, Alfredo Braunstein, Luca Dall’Asta, Fabio Mazza"
  },
  {
-  "part": "Part 2 · Numbers we don’t know",
+  "part": "Part 2 · G2 Parameter inference (numbers we don’t know)",
   "cite": "Groendyke et al. 2011",
   "url": "https://doi.org/10.1111/j.1467-9469.2010.00721.x",
   "title": "Bayesian Inference for Contact Networks Given Epidemic Data",
@@ -486,7 +504,7 @@
   "authors": "Chris Groendyke, David Welch, David R. Hunter"
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Génois et al. 2015",
   "url": "https://doi.org/10.1038/ncomms9860",
   "title": "Compensating for population sampling in simulations of epidemic spread on temporal contact networks",
@@ -495,7 +513,7 @@
   "authors": "Mathieu Génois, Christian L. Vestergaard, Ciro Cattuto, Alain Barrat"
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Newman 2018",
   "url": "https://doi.org/10.1038/s41567-018-0076-1",
   "title": "Network structure from rich but noisy data",
@@ -504,7 +522,7 @@
   "authors": "M. E. J. Newman"
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Young et al. 2020",
   "url": "https://doi.org/10.1093/comnet/cnaa046",
   "title": "Bayesian inference of network structure from unreliable data",
@@ -513,7 +531,7 @@
   "authors": "Jean-Gabriel Young, George T Cantwell, M E J Newman"
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Hoff et al. 2002",
   "url": "https://doi.org/10.1198/016214502388618906",
   "title": "Latent space approaches to social network analysis",
@@ -522,7 +540,7 @@
   "year": 2002
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Sewell & Chen 2015",
   "url": "https://doi.org/10.1080/01621459.2014.988214",
   "title": "Latent space models for dynamic networks",
@@ -531,7 +549,7 @@
   "year": 2015
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Peixoto 2019",
   "url": "https://doi.org/10.1103/physrevlett.123.128301",
   "title": "Network Reconstruction and Community Detection from Dynamics",
@@ -540,7 +558,7 @@
   "authors": "Tiago P. Peixoto"
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Kipf et al. 2018",
   "url": "https://proceedings.mlr.press/v80/kipf18a.html",
   "title": "Neural Relational Inference for Interacting Systems",
@@ -549,7 +567,7 @@
   "authors": "Thomas Kipf, Ethan Fetaya, Kuan-Chieh Wang, Max Welling et al."
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Wang et al. 2024b",
   "url": "https://doi.org/10.52202/079017-4295",
   "title": "Benchmarking Structural Inference Methods for Interacting Dynamical Systems with Synthetic Data",
@@ -558,7 +576,7 @@
   "authors": "Aoran Wang, Tsz Pan Tong, Andrzej Mizera, Jun Pang"
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Dabush & Routtenberg 2024",
   "url": "https://doi.org/10.1109/icassp48485.2024.10446697",
   "title": "Kalman Filter for Tracking Network Dynamic",
@@ -567,7 +585,7 @@
   "authors": "Lital Dabush, Tirza Routtenberg"
  },
  {
-  "part": "Part 3 · A graph we don’t fully know",
+  "part": "Part 3 · G3 Graph uncertainty (a graph we don’t fully know)",
   "cite": "Prasse & Van Mieghem 2022",
   "url": "https://doi.org/10.1073/pnas.2205517119",
   "title": "Predicting network dynamics without requiring the knowledge of the interaction graph",
@@ -576,7 +594,7 @@
   "authors": "Bastian Prasse, Piet Van Mieghem"
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Del Moral 2004",
   "url": "https://doi.org/10.1007/978-1-4684-9393-1",
   "title": "Feynman-Kac Formulae: Genealogical and Interacting Particle Systems with Applications",
@@ -585,7 +603,7 @@
   "year": 2004
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Snyder et al. 2008",
   "url": "https://doi.org/10.1175/2008mwr2529.1",
   "title": "Obstacles to High-Dimensional Particle Filtering",
@@ -594,7 +612,7 @@
   "authors": "Chris Snyder, Thomas Bengtsson, Peter Bickel, Jeff Anderson"
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Kalman 1960",
   "url": "https://doi.org/10.1115/1.3662552",
   "title": "A New Approach to Linear Filtering and Prediction Problems",
@@ -603,7 +621,7 @@
   "authors": "R. E. Kalman"
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Gordon et al. 1993",
   "url": "https://doi.org/10.1049/ip-f-2.1993.0015",
   "title": "Novel approach to nonlinear/non-Gaussian Bayesian state estimation",
@@ -612,7 +630,7 @@
   "authors": "N.J. Gordon, D.J. Salmond, A.F.M. Smith"
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Evensen 2003",
   "url": "https://doi.org/10.1007/s10236-003-0036-9",
   "title": "The Ensemble Kalman Filter: theoretical formulation and practical implementation",
@@ -621,7 +639,7 @@
   "authors": "Geir Evensen"
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Ju et al. 2021",
   "url": "https://arxiv.org/abs/2101.12156v1",
   "title": "Sequential Monte Carlo algorithms for agent-based models of disease transmission",
@@ -630,7 +648,7 @@
   "authors": "Nianqiao Ju, Jeremy Heng, Pierre E. Jacob"
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Li et al. 2020",
   "url": "https://doi.org/10.1126/science.abb3221",
   "title": "Substantial undocumented infection facilitates the rapid dissemination of novel coronavirus (SARS-CoV-2)",
@@ -639,7 +657,7 @@
   "authors": "Ruiyun Li, Sen Pei, Bin Chen, Yimeng Song et al."
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Tsui et al. 2024",
   "url": "https://doi.org/10.1073/pnas.2412424121",
   "title": "Toward optimal disease surveillance with graph-based active learning",
@@ -648,7 +666,7 @@
   "year": 2024
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Meirom et al. 2021",
   "url": "https://arxiv.org/abs/2010.05313",
   "title": "Controlling graph dynamics with reinforcement learning and graph neural networks",
@@ -657,7 +675,7 @@
   "year": 2021
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Borovitskiy et al. 2021",
   "url": "https://proceedings.mlr.press/v130/borovitskiy21a.html",
   "title": "Matérn Gaussian Processes on Graphs",
@@ -666,7 +684,7 @@
   "authors": "Viacheslav Borovitskiy, Iskander Azangulov, Alexander Terenin, Peter Mostowsky et al."
  },
  {
-  "part": "Part 4 · What we can’t see",
+  "part": "Part 4 · G4 Data assimilation (what we can’t see)",
   "cite": "Stadler et al. 2021",
   "url": "https://arxiv.org/abs/2110.14012v1",
   "title": "Graph Posterior Network: Bayesian Predictive Uncertainty for Node Classification",
@@ -675,7 +693,7 @@
   "authors": "Maximilian Stadler, Bertrand Charpentier, Simon Geisler, Daniel Zügner et al."
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Vovk et al. 2005",
   "url": "https://doi.org/10.1007/b106715",
   "title": "Algorithmic Learning in a Random World",
@@ -684,7 +702,7 @@
   "year": 2005
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Papadopoulos et al. 2002",
   "url": "https://doi.org/10.1007/3-540-36755-1_29",
   "title": "Inductive Confidence Machines for Regression",
@@ -693,7 +711,7 @@
   "authors": "Harris Papadopoulos, Kostas Proedrou, Volodya Vovk, Alex Gammerman"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Lei et al. 2018",
   "url": "https://doi.org/10.1080/01621459.2017.1307116",
   "title": "Distribution-Free Predictive Inference for Regression",
@@ -702,7 +720,7 @@
   "authors": "Jing Lei, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani et al."
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Angelopoulos & Bates 2023",
   "url": "https://doi.org/10.1561/9781638281597",
   "title": "Conformal Prediction: A Gentle Introduction",
@@ -711,7 +729,7 @@
   "authors": "Anastasios N. Angelopoulos, Stephen Bates"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Shafer & Vovk 2008",
   "url": "https://jmlr.org/papers/v9/shafer08a.html",
   "title": "A tutorial on conformal prediction",
@@ -720,7 +738,7 @@
   "authors": "Glenn Shafer, Vladimir Vovk"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Gibbs & Candès 2021",
   "url": "https://arxiv.org/abs/2106.00170v3",
   "title": "Adaptive Conformal Inference Under Distribution Shift",
@@ -729,7 +747,7 @@
   "authors": "Isaac Gibbs, Emmanuel Candès"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Barber et al. 2023",
   "url": "https://doi.org/10.1214/23-aos2276",
   "title": "Conformal prediction beyond exchangeability",
@@ -738,7 +756,7 @@
   "authors": "Rina Foygel Barber, Emmanuel J. Candès, Aaditya Ramdas, Ryan J. Tibshirani"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Gneiting et al. 2007",
   "url": "https://doi.org/10.1111/j.1467-9868.2007.00587.x",
   "title": "Probabilistic Forecasts, Calibration and Sharpness",
@@ -747,7 +765,7 @@
   "authors": "Tilmann Gneiting, Fadoua Balabdaoui, Adrian E. Raftery"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Gneiting & Raftery 2007",
   "url": "https://doi.org/10.1198/016214506000001437",
   "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
@@ -756,7 +774,7 @@
   "authors": "Tilmann Gneiting, Adrian E Raftery"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Bracher et al. 2021",
   "url": "https://doi.org/10.1371/journal.pcbi.1008618",
   "title": "Evaluating epidemic forecasts in an interval format",
@@ -765,7 +783,7 @@
   "year": 2021
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Huang et al. 2023",
   "url": "https://doi.org/10.52202/075280-1160",
   "title": "Uncertainty Quantification over Graph with Conformalized Graph Neural Networks",
@@ -774,7 +792,7 @@
   "authors": "Kexin Huang, Ying Jin, Emmanuel Candes, Jure Leskovec"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Zargarbashi et al. 2023",
   "url": "https://proceedings.mlr.press/v202/h-zargarbashi23a.html",
   "title": "Conformal prediction sets for graph neural networks",
@@ -783,7 +801,7 @@
   "year": 2023
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Cini et al. 2025",
   "url": "https://proceedings.mlr.press/v267/cini25a.html",
   "title": "Relational Conformal Prediction for Correlated Time Series",
@@ -792,7 +810,7 @@
   "authors": "Andrea Cini, Alexander Jenkins, Danilo Mandic, Cesare Alippi et al."
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Zargarbashi & Bojchevski 2024",
   "url": "https://arxiv.org/abs/2407.09173v1",
   "title": "Conformal Inductive Graph Neural Networks",
@@ -801,7 +819,7 @@
   "authors": "Soroush H. Zargarbashi, Aleksandar Bojchevski"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Angelopoulos et al. 2023",
   "url": "https://doi.org/10.52202/075280-1000",
   "title": "Conformal PID Control for Time Series Prediction",
@@ -810,7 +828,7 @@
   "authors": "Anastasios Angelopoulos, Emmanuel Candes, Ryan Tibshirani"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Lakshminarayanan et al. 2017",
   "url": "https://arxiv.org/abs/1612.01474v3",
   "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
@@ -819,7 +837,7 @@
   "authors": "Balaji Lakshminarayanan, Alexander Pritzel, Charles Blundell"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Gal & Ghahramani 2016",
   "url": "https://proceedings.mlr.press/v48/gal16.html",
   "title": "Dropout as a Bayesian Approximation: Representing Model Uncertainty in Deep Learning",
@@ -828,7 +846,7 @@
   "authors": "Yarin Gal, Zoubin Ghahramani"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Wang et al. 2024a",
   "url": "https://arxiv.org/abs/2403.07185",
   "title": "Uncertainty in graph neural networks: a survey",
@@ -837,7 +855,7 @@
   "year": 2024
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Hsu et al. 2022",
   "url": "https://doi.org/10.52202/068431-1001",
   "title": "What Makes Graph Neural Networks Miscalibrated?",
@@ -846,7 +864,7 @@
   "authors": "Hans Hao-Hsun Hsu, Yuesong Shen, Christian Tomani, Daniel Cremers"
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Wen et al. 2023",
   "url": "https://doi.org/10.1145/3589132.3625614",
   "title": "DiffSTG: Probabilistic Spatio-Temporal Graph Forecasting with Denoising Diffusion Models",
@@ -855,7 +873,7 @@
   "authors": "Haomin Wen, Youfang Lin, Yutong Xia, Huaiyu Wan et al."
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Kamarthi et al. 2021",
   "url": "https://arxiv.org/abs/2106.03904v3",
   "title": "When in Doubt: Neural Non-Parametric Uncertainty Quantification for Epidemic Forecasting",
@@ -864,7 +882,7 @@
   "authors": "Harshavardhan Kamarthi, Lingkai Kong, Alexander Rodríguez, Chao Zhang et al."
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Cramer et al. 2022",
   "url": "https://doi.org/10.1073/pnas.2113561119",
   "title": "Evaluation of individual and ensemble probabilistic forecasts of COVID-19 mortality in the United States",
@@ -873,7 +891,7 @@
   "year": 2022
  },
  {
-  "part": "Part 5 · A model that is wrong",
+  "part": "Part 5 · G5 Calibration (a model that is wrong)",
   "cite": "Wu et al. 2021",
   "url": "https://doi.org/10.1145/3447548.3467325",
   "title": "Quantifying Uncertainty in Deep Spatiotemporal Forecasting",
@@ -882,7 +900,7 @@
   "authors": "Dongxia Wu, Liyao Gao, Matteo Chinazzi, Xinyue Xiong et al."
  },
  {
-  "part": "Part 6 · Running it backwards",
+  "part": "Part 6 · G6 Source inference (running it backwards)",
   "cite": "Shah & Zaman 2011",
   "url": "https://doi.org/10.1109/tit.2011.2158885",
   "title": "Rumors in a Network: Who's the Culprit?",
@@ -891,7 +909,7 @@
   "authors": "Devavrat Shah, Tauhid Zaman"
  },
  {
-  "part": "Part 6 · Running it backwards",
+  "part": "Part 6 · G6 Source inference (running it backwards)",
   "cite": "Antulov-Fantulin et al. 2015",
   "url": "https://doi.org/10.1103/physrevlett.114.248701",
   "title": "Identification of Patient Zero in Static and Temporal Networks: Robustness and Limitations",
@@ -900,7 +918,7 @@
   "authors": "Nino Antulov-Fantulin, Alen Lančić, Tomislav Šmuc, Hrvoje Štefančić et al."
  },
  {
-  "part": "Part 6 · Running it backwards",
+  "part": "Part 6 · G6 Source inference (running it backwards)",
   "cite": "Dawkins et al. 2021",
   "url": "https://proceedings.mlr.press/v139/dawkins21a.html",
   "title": "Diffusion Source Identification on Networks with Statistical Confidence",
@@ -909,7 +927,7 @@
   "authors": "Quinlan Dawkins, Tianxi Li, Haifeng Xu"
  },
  {
-  "part": "Part 6 · Running it backwards",
+  "part": "Part 6 · G6 Source inference (running it backwards)",
   "cite": "Jian et al. 2026",
   "url": "https://doi.org/10.1609/aaai.v40i43.40990",
   "title": "Conformal Prediction for Multi-Source Detection on a Network",
@@ -918,7 +936,7 @@
   "authors": "Xingchao Jian, Purui Zhang, Lan Tian, Feng Ji et al."
  },
  {
-  "part": "Part 6 · Running it backwards",
+  "part": "Part 6 · G6 Source inference (running it backwards)",
   "cite": "Yan et al. 2023",
   "url": "https://doi.org/10.52202/075280-0980",
   "title": "Diffusion Model for Graph Inverse Problems: Towards Effective Source Localization on Complex Networks",
@@ -927,7 +945,7 @@
   "authors": "Xin Yan, Hui Fang, Qiang He"
  },
  {
-  "part": "Part 6 · Running it backwards",
+  "part": "Part 6 · G6 Source inference (running it backwards)",
   "cite": "Ling et al. 2022",
   "url": "https://doi.org/10.1145/3534678.3539288",
   "title": "Source Localization of Graph Diffusion via Variational Autoencoders for Graph Inverse Problems",
@@ -936,7 +954,7 @@
   "authors": "Chen Ling, Junji Jiang, Junxiang Wang, Zhao Liang"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Nemhauser et al. 1978",
   "url": "https://doi.org/10.1007/bf01588971",
   "title": "An analysis of approximations for maximizing submodular set functions—I",
@@ -945,7 +963,7 @@
   "authors": "G. L. Nemhauser, L. A. Wolsey, M. L. Fisher"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Kempe et al. 2003",
   "url": "https://doi.org/10.1145/956750.956769",
   "title": "Maximizing the spread of influence through a social network",
@@ -954,7 +972,7 @@
   "authors": "David Kempe, Jon Kleinberg, Éva Tardos"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Ohsaka & Yoshida 2017",
   "url": "https://doi.org/10.1145/3038912.3052628",
   "title": "Portfolio Optimization for Influence Spread",
@@ -963,7 +981,7 @@
   "authors": "Naoto Ohsaka, Yuichi Yoshida"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Rockafellar & Uryasev 2000",
   "url": "https://doi.org/10.21314/jor.2000.038",
   "title": "Optimization of conditional value-at-risk",
@@ -972,7 +990,7 @@
   "authors": "R. Tyrrell Rockafellar, Stanislav Uryasev"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Staib et al. 2019",
   "url": "https://proceedings.mlr.press/v89/staib19a.html",
   "title": "Distributionally Robust Submodular Maximization",
@@ -981,7 +999,7 @@
   "authors": "Matthew Staib, Bryan Wilder, Stefanie Jegelka"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Esfahani & Kuhn 2018",
   "url": "https://doi.org/10.1007/s10107-017-1172-1",
   "title": "Data-driven distributionally robust optimization using the Wasserstein metric: performance guarantees and tractable reformulations",
@@ -990,7 +1008,7 @@
   "authors": "Peyman Mohajerin Esfahani, Daniel Kuhn"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Chen et al. 2016",
   "url": "https://doi.org/10.1145/2939672.2939745",
   "title": "Robust Influence Maximization",
@@ -999,7 +1017,7 @@
   "authors": "Wei Chen, Tian Lin, Zihan Tan, Mingfei Zhao et al."
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Han et al. 2015",
   "url": "https://doi.org/10.1109/tnse.2015.2500158",
   "title": "Data-Driven Network Resource Allocation for Controlling Spreading Processes",
@@ -1008,7 +1026,7 @@
   "authors": "Shuo Han, Victor M. Preciado, Cameron Nowzari, George J. Pappas"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Patel et al. 2024",
   "url": "https://proceedings.mlr.press/v238/patel24a.html",
   "title": "Conformal Contextual Robust Optimization",
@@ -1017,7 +1035,7 @@
   "authors": "Yash Patel, Sahana Rayan, Ambuj Tewari"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Wilder et al. 2019",
   "url": "https://doi.org/10.1609/aaai.v33i01.33011658",
   "title": "Melding the Data-Decisions Pipeline: Decision-Focused Learning for Combinatorial Optimization",
@@ -1026,7 +1044,7 @@
   "authors": "Bryan Wilder, Bistra Dilkina, Milind Tambe"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Elmachtoub & Grigas 2022",
   "url": "https://doi.org/10.1287/mnsc.2020.3922",
   "title": "Smart “Predict, then Optimize”",
@@ -1035,7 +1053,7 @@
   "authors": "Adam N. Elmachtoub, Paul Grigas"
  },
  {
-  "part": "Part 7 · Deciding anyway",
+  "part": "Part 7 · G7 Decision under risk (deciding anyway)",
   "cite": "Hu et al. 2026",
   "url": "https://openreview.net/forum?id=bt4Ahpemmi",
   "title": "Conformal robustness control: a new strategy for robust decision",

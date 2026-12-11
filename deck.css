@@ -409,3 +409,27 @@ html.reveal-print #allslides,html.reveal-print .as-open{display:none!important}
 .op-pair .arrow{margin:0 14px;font-style:italic;font-family:var(--display);font-size:23px}
 .lc.sum .lc-sum{height:100%}
 .viz svg.texsvg{display:inline-block}
+
+/* questions page QR: cover box, closing slide, and the full slide after the closing one */
+.askqr{display:flex;align-items:center;gap:18px}
+.askqr .qrsvg{flex:0 0 auto;display:block}
+.askqr p{margin:0}
+.askqr .ask-h{font-family:var(--display);font-size:27px;line-height:1.15;color:var(--ink)}
+.askqr .ask-s{font-size:18px;line-height:1.3;color:var(--muted);margin-top:3px}
+.askqr .ask-u{font-family:var(--mono);font-size:15px;color:var(--blue);margin-top:4px}
+.ask-cover .qrsvg{width:112px;height:112px}
+.ask-cover{background:var(--card);border-radius:10px;padding:10px 18px 10px 10px;align-self:flex-start}
+.reveal section.slide.cover2 .c-left{gap:14px}
+.ask-close{display:flex;align-items:baseline;gap:26px}
+.ask-close .qbig{margin:0;line-height:1}
+.ask-close .ask-s{font-size:22px;color:var(--muted);margin:0}
+.closing .qr p b{color:var(--ink)}
+.reveal section.slide.askslide{flex-direction:row;align-items:center;gap:70px;padding:60px 90px}
+.askslide .ask-l{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.askslide h1{font-size:96px;line-height:1.02;margin:0}
+.askslide .lede{font-family:var(--display);font-size:38px;line-height:1.3;color:var(--ink);margin:0}
+.askslide .ask-u{font-family:var(--mono);font-size:26px;color:var(--blue);margin:6px 0 0}
+.askslide .ask-n{font-size:20px;color:var(--muted);margin:0}
+.askslide .qrbig{flex:0 0 auto;width:640px;height:640px;display:block}
+html.reveal-print .reveal section.askslide{flex-direction:row!important;align-items:center!important}
+html.reveal-print .askslide .qrbig{width:600px;height:600px}

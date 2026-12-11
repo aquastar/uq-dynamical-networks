@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2B5C9E">
+<meta name="description" content="Ask a question about the IEEE BigData 2026 tutorial on Uncertainty Quantification for Dynamical Networks. We answer every question by email.">
+<title>Ask a question · UQ for Dynamical Networks · IEEE BigData 2026</title>
+<style>
+:root{
+  --paper:#FFFFFF; --ink:#1F1E1B; --muted:#5F5D50; --line:#DDD8CC; --card:#F2EFE8;
+  --blue:#2B5C9E; --blue-ink:#FFFFFF; --blue-soft:#E3EAF4; --orange:#F76902; --red:#B3261E; --green:#2E7D4F;
+  --field:#FFFFFF; --radius:12px;
+  --serif:"et-book",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --paper:#16171A; --ink:#ECEAE4; --muted:#A9A69C; --line:#34363C; --card:#1F2126;
+         --blue:#7FA6E0; --blue-ink:#0E1420; --blue-soft:#1E2A3C; --orange:#FF8A3D; --red:#FF8A80; --green:#7CC79A; --field:#1B1D21; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--sans);
+     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:640px;margin:0 auto;padding:20px 18px 40px}
+header{padding:8px 0 4px}
+.eyebrow{margin:0;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--orange);font-weight:600}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8.5vw,42px);line-height:1.08;margin:10px 0 6px}
+.sub{margin:0 0 14px;color:var(--muted);font-size:16px}
+.how{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px;padding:0;list-style:none}
+.how li{flex:1 1 160px;background:var(--card);border-radius:var(--radius);padding:10px 12px;font-size:14.5px;line-height:1.35}
+.how li b{display:block;color:var(--blue);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+form{display:grid;gap:16px}
+.field{display:grid;gap:6px}
+label,.legend{font-weight:600;font-size:15.5px}
+.opt{font-weight:400;color:var(--muted);font-size:14px}
+.hint{color:var(--muted);font-size:13.5px;margin:0}
+input[type=text],input[type=email],input[type=number],select,textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);
+  border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;min-height:48px;
+  appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat;padding-right:38px}
+textarea{min-height:150px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.field.bad input,.field.bad textarea{border-color:var(--red)}
+.err{color:var(--red);font-size:13.5px;margin:0}
+.err:empty{display:none}
+.row2{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:560px){ .row2{grid-template-columns:2fr 1fr} .wrap{padding-top:36px} }
+.count{justify-self:end;color:var(--muted);font-size:12.5px;margin-top:-2px}
+.check{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border-radius:var(--radius);padding:12px;cursor:pointer;font-weight:400;font-size:15px}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
+button{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:12px;min-height:54px;padding:14px 18px;cursor:pointer;
+  background:var(--blue);color:var(--blue-ink);width:100%;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button[disabled]{opacity:.6;cursor:progress}
+button.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.privacy{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+.status{border-radius:var(--radius);padding:14px 16px;margin:0;font-size:15.5px}
+.status:empty{display:none}
+.status.ok{background:color-mix(in srgb,var(--green) 14%,transparent);border-left:4px solid var(--green)}
+.status.wait{background:color-mix(in srgb,var(--orange) 14%,transparent);border-left:4px solid var(--orange)}
+.status.bad{background:color-mix(in srgb,var(--red) 12%,transparent);border-left:4px solid var(--red)}
+.done{display:none;gap:14px}
+.done.show{display:grid}
+.done h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:6px 0 0}
+.sent{background:var(--card);border-radius:var(--radius);padding:12px 14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer a{color:var(--blue)}
+footer p{margin:4px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow"><b>IEEE BigData 2026</b> · Tutorial ProT219</p>
+  <h1>Ask us a question</h1>
+  <p class="sub">Uncertainty Quantification for Dynamical Networks</p>
+</header>
+
+<ul class="how">
+  <li><b>1. Ask</b>During the tutorial or after it. Ask as many questions as you like.</li>
+  <li><b>2. We answer</b>After the session, by email, to every question.</li>
+</ul>
+
+<main>
+<form id="ask" novalidate>
+  <div class="field" id="f-name">
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" autocomplete="name" maxlength="120" required>
+    <p class="err" id="e-name" aria-live="polite"></p>
+  </div>
+  <div class="field" id="f-email">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="200" required>
+    <p class="hint">We send the answer to this address.</p>
+    <p class="err" id="e-email" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="affiliation">Affiliation <span class="opt">(optional)</span></label>
+    <input id="affiliation" name="affiliation" type="text" autocomplete="organization" maxlength="200">
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for="topic">Your question is about</label>
+      <select id="topic" name="topic">
+        <option>The whole tutorial</option>
+        <option>Part 0 · Why it matters, what UQ is</option>
+        <option>Part 1 · Sampling</option>
+        <option>Part 2 · Parameter inference</option>
+        <option>Part 3 · Graph uncertainty</option>
+        <option>Part 4 · Data assimilation</option>
+        <option>Part 5 · Calibration</option>
+        <option>Part 6 · Source inference</option>
+        <option>Part 7 · Decision under risk</option>
+        <option>Part 8 · Which method when, tools, reading</option>
+        <option>Code, data or slides</option>
+        <option>Something else</option>
+      </select>
+    </div>
+    <div class="field" id="f-slide">
+      <label for="slide">Slide <span class="opt">(optional)</span></label>
+      <input id="slide" name="slide" type="number" inputmode="numeric" min="1" max="64" placeholder="1–64">
+    </div>
+  </div>
+  <div class="field" id="f-question">
+    <label for="question">Your question</label>
+    <textarea id="question" name="question" maxlength="2000" required></textarea>
+    <span class="count" id="count" aria-hidden="true">0 / 2000</span>
+    <p class="err" id="e-question" aria-live="polite"></p>
+  </div>
+  <label class="check" for="publish">
+    <input id="publish" name="publish" type="checkbox" value="yes">
+    <span>You may publish my question and its answer on the tutorial website, <b>without</b> my name or email.</span>
+  </label>
+  <div class="hp" aria-hidden="true">
+    <label for="website">Leave this empty</label>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <button id="send" type="submit">Send my question</button>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <p class="privacy">We use your name and email only to answer your question. We do not share them and we do not add you to any list.</p>
+</form>
+
+<section class="done" id="done" aria-live="polite">
+  <h2>Thank you.</h2>
+  <p id="done-msg" style="margin:0">We received your question. We will answer it by email after the tutorial.</p>
+  <div class="sent" id="sent"></div>
+  <button id="again" type="button">Ask another question</button>
+</section>
+</main>
+
+<footer>
+  <p><a href="../">The slides</a> · <a href="../refs.html">References</a></p>
+  <p>Marouane Benbrahim and Zhiqian Chen (Rochester Institute of Technology) · Tamanna Rashme (Mississippi State University)</p>
+</footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  // The address of the Google Apps Script web app that writes each question into the Google Sheet.
+  // Paste it here after deploying the script (see the setup notes). Until then the page cannot send.
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbymLQeprv4aLr8qfid_RYscbXD-FEGpQgR2c4K2RLvUfv0Lvy_umj8jyOfrRZtpOwprhA/exec";
+
+  // For a local test only: ?endpoint=http://127.0.0.1:.../ is honoured on localhost, never on the public site,
+  // so nobody can send a link that makes this page post emails somewhere else.
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var q = new URLSearchParams(location.search);
+  if (local && q.get("endpoint")) ENDPOINT = q.get("endpoint");
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("ask"), btn = $("send"), status = $("status");
+  var OUTBOX = "uq-ask-outbox", ME = "uq-ask-me";
+  var store = {
+    get: function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  // Remember name, email and affiliation on this device only, so a second question is quick.
+  var me = store.get(ME, {});
+  ["name", "email", "affiliation"].forEach(function (k) { if (me[k]) $(k).value = me[k]; });
+  if (q.get("slide") && /^\d{1,2}$/.test(q.get("slide"))) $("slide").value = q.get("slide");
+
+  var qa = $("question"), count = $("count");
+  function upd() { count.textContent = qa.value.length + " / 2000"; }
+  qa.addEventListener("input", upd); upd();
+
+  function say(cls, text) { status.className = "status " + (cls || ""); status.textContent = text || ""; }
+  function err(id, text) {
+    $("e-" + id).textContent = text || "";
+    $("f-" + id).classList.toggle("bad", !!text);
+  }
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function check() {
+    var ok = true, first = null;
+    function need(id, test, msg) { var good = test($(id).value.trim()); err(id, good ? "" : msg); if (!good) { ok = false; first = first || id; } }
+    need("name", function (v) { return v.length >= 2; }, "Please write your name.");
+    need("email", function (v) { return EMAIL.test(v); }, "Please check your email address.");
+    need("question", function (v) { return v.length >= 5; }, "Please write your question.");
+    if (first) $(first).focus();
+    return ok;
+  }
+  ["name", "email", "question"].forEach(function (id) {
+    $(id).addEventListener("input", function () { if ($("f-" + id).classList.contains("bad")) err(id, ""); });
+  });
+
+  function uid() {
+    var a = new Uint8Array(9); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
+    return Date.now().toString(36) + "-" + Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+
+  // Send one question. The script answers {ok:true}. The same id sent twice is stored once,
+  // so a retry after a lost connection never makes a duplicate.
+  function post(item) {
+    var body = new URLSearchParams(item).toString();
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    return fetch(ENDPOINT, { method: "POST", body: body, headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { clearTimeout(timer); if (!j || !j.ok) throw new Error((j && j.error) || "refused"); return j; },
+            function (e) { clearTimeout(timer); throw e; });
+  }
+
+  // Questions that could not be sent wait on the device and go out when the connection is back.
+  function flush() {
+    var box = store.get(OUTBOX, []);
+    if (!box.length || !ENDPOINT || !navigator.onLine) return Promise.resolve(box.length);
+    var item = box[0];
+    return post(item).then(function () {
+      store.set(OUTBOX, store.get(OUTBOX, []).filter(function (x) { return x.id !== item.id; }));
+      return flush();
+    }, function () { return store.get(OUTBOX, []).length; });
+  }
+  function showWaiting(n) {
+    if (n > 0 && form.style.display !== "none") say("wait", n === 1 ? "One question is saved on this phone and will be sent when the connection is back. Keep this page open, or open it again later." : n + " questions are saved on this phone and will be sent when the connection is back. Keep this page open, or open it again later.");
+  }
+  window.addEventListener("online", function () { flush().then(function (n) { if (n === 0) say("ok", "Your saved question was sent."); else showWaiting(n); }); });
+  setInterval(function () { if (store.get(OUTBOX, []).length) flush(); }, 30000);
+  flush().then(showWaiting);
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    say();
+    if ($("website").value) return;                 // a robot filled the hidden field
+    if (!check()) return;
+    var item = {
+      id: uid(),
+      name: $("name").value.trim(), email: $("email").value.trim(), affiliation: $("affiliation").value.trim(),
+      topic: $("topic").value, slide: $("slide").value.trim(), question: qa.value.trim(),
+      publish: $("publish").checked ? "yes" : "no", page: location.href.split("?")[0], lang: navigator.language || ""
+    };
+    store.set(ME, { name: item.name, email: item.email, affiliation: item.affiliation });
+    if (!ENDPOINT) { say("bad", "This page is not connected yet. Please ask the presenters in person, or try again later."); return; }
+    btn.disabled = true; btn.textContent = "Sending…";
+    post(item).then(function () { finish(item, true); }, function () {
+      var box = store.get(OUTBOX, []); box.push(item); store.set(OUTBOX, box);
+      finish(item, false);
+    });
+  });
+
+  function finish(item, sent) {
+    btn.disabled = false; btn.textContent = "Send my question";
+    $("done-msg").textContent = sent
+      ? "We received your question. We will answer it by email after the tutorial, at " + item.email + "."
+      : "The connection is weak, so your question is saved on this phone. It will be sent automatically when the connection is back. Please open this page again later if you close it.";
+    $("sent").textContent = (item.slide ? "Slide " + item.slide + " · " : "") + item.topic + "\n\n" + item.question;
+    form.style.display = "none"; say();
+    $("done").classList.add("show");
+    $("done").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  $("again").addEventListener("click", function () {
+    qa.value = ""; $("slide").value = ""; $("publish").checked = false; upd();
+    $("done").classList.remove("show"); form.style.display = "";
+    flush().then(showWaiting);
+    qa.focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -924,11 +924,11 @@ a day, on average`, -60, -90, C.muted, 18);
     const secs = [...document.querySelectorAll(".reveal .slides > section")]; const titleOf = s => { const h = s.querySelector("h1, h2"); return h ? [...h.childNodes].filter(n => !(n.classList && n.classList.contains("live"))).map(n => n.textContent).join("").replace(/\s+/g, " ").trim() : ""; };
     const ov = el("div"); ov.id = "allslides"; ov.hidden = true; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "All slides");
     ov.appendChild(el("div", "as-head", "<b>All slides</b><span>click a slide, or move with the arrow keys and press Enter · Esc closes</span>"));
-    let part = null, grid = null; const cells = [];
+    let part = null, grid = null, count = 0; const cells = [];
     secs.forEach((s, i) => { const eb = s.querySelector(".eyebrow"), m = eb && eb.textContent.match(/Part (\d)/), p = i === 0 ? "open" : m ? m[1] : part, t = titleOf(s);
       if (p !== part) { part = p; ov.appendChild(el("h3", "as-part", p === "open" ? "Opening" : p === "0" ? "Part 0 · Why it matters, and what uncertainty quantification is" : p === "8" ? "Part 8 · The map" : `Part ${p} · ${t}`)); grid = el("div", "as-grid"); ov.appendChild(grid); }
       const c = el("button", "as-cell"); c.type = "button"; const box = el("span", "as-thumb"), im = el("img"); im.alt = ""; im.dataset.src = IMG(`t${String(i + 1).padStart(2, "0")}.jpg`); im.onerror = () => c.classList.add("noimg"); box.appendChild(im); const fb = el("span", "as-fallback"); fb.textContent = t; box.appendChild(fb); c.appendChild(box);
-      const cap = el("span", "as-cap"), num = el("b"); num.textContent = i + 1; const tt = el("span"); tt.textContent = t; cap.appendChild(num); cap.appendChild(tt); c.appendChild(cap); c.addEventListener("click", () => { hide(); Reveal.slide(i); }); grid.appendChild(c); cells.push(c); });
+      const cap = el("span", "as-cap"), num = el("b"); num.textContent = s.dataset.visibility === "uncounted" ? "QR" : ++count; const tt = el("span"); tt.textContent = t; cap.appendChild(num); cap.appendChild(tt); c.appendChild(cap); c.addEventListener("click", () => { hide(); Reveal.slide(i); }); grid.appendChild(c); cells.push(c); });
     document.body.appendChild(ov);
     const btn = el("button", "as-open", '<svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z" fill="currentColor"/></svg>'); btn.type = "button"; btn.title = "All slides (Esc or O)"; btn.setAttribute("aria-label", "All slides"); btn.addEventListener("click", () => show()); document.body.appendChild(btn);
     let sel = 0;

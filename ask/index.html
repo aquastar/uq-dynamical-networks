@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#2B5C9E">
-<meta name="description" content="Ask a question about the IEEE BigData 2026 tutorial on Uncertainty Quantification for Dynamical Networks. We answer every question by email.">
-<title>Ask a question · UQ for Dynamical Networks · IEEE BigData 2026</title>
+<meta name="description" content="IEEE BigData 2026 tutorial on Uncertainty Quantification for Dynamical Networks: see the slides on your phone, or ask the presenters a question. We answer every question by email.">
+<title>Slides and questions · UQ for Dynamical Networks · IEEE BigData 2026</title>
 <style>
 :root{
   --paper:#FFFFFF; --ink:#1F1E1B; --muted:#5F5D50; --line:#DDD8CC; --card:#F2EFE8;
   --blue:#2B5C9E; --blue-ink:#FFFFFF; --blue-soft:#E3EAF4; --orange:#F76902; --red:#B3261E; --green:#2E7D4F;
-  --field:#FFFFFF; --radius:12px;
+  --field:#FFFFFF; --shade:rgba(20,18,14,.96); --radius:12px;
   --serif:"et-book",Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
@@ -19,25 +19,77 @@
   :root{ --paper:#16171A; --ink:#ECEAE4; --muted:#A9A69C; --line:#34363C; --card:#1F2126;
          --blue:#7FA6E0; --blue-ink:#0E1420; --blue-soft:#1E2A3C; --orange:#FF8A3D; --red:#FF8A80; --green:#7CC79A; --field:#1B1D21; }
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--sans);
-     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.wrap{max-width:640px;margin:0 auto;padding:20px 18px 40px}
-header{padding:8px 0 4px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.5 var(--sans);overflow-x:clip;
+     padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:640px;margin:0 auto;padding:18px 18px 40px}
+.wide{max-width:1100px}
+a{color:var(--blue)}
 .eyebrow{margin:0;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .eyebrow b{color:var(--orange);font-weight:600}
 h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,8.5vw,42px);line-height:1.08;margin:10px 0 6px}
-.sub{margin:0 0 14px;color:var(--muted);font-size:16px}
-.how{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px;padding:0;list-style:none}
+h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:0 0 6px}
+.sub{margin:0 0 18px;color:var(--muted);font-size:16px}
+
+/* the two choices */
+.choices{display:grid;gap:14px;margin:8px 0 22px}
+@media (min-width:560px){ .choices{grid-template-columns:1fr 1fr} }
+.choice{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:center;text-decoration:none;color:var(--ink);
+  background:var(--card);border:2px solid transparent;border-radius:16px;padding:18px 16px;min-height:96px}
+.choice:hover,.choice:focus-visible{border-color:var(--blue);outline:none}
+.choice svg{grid-row:span 2;width:52px;height:52px;color:var(--blue)}
+.choice b{font-size:20px;line-height:1.2}
+.choice span{font-size:14.5px;color:var(--muted);line-height:1.35}
+.small{font-size:14px;color:var(--muted)}
+
+/* top bar inside a view */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar .in{max-width:1100px;margin:0 auto;display:flex;gap:8px;align-items:center;padding:8px 14px}
+.bar a{flex:1;text-align:center;text-decoration:none;font-weight:600;font-size:15.5px;padding:11px 8px;border-radius:10px;color:var(--blue);min-height:44px}
+.bar a[aria-current="page"]{background:var(--blue);color:var(--blue-ink)}
+.bar a.home{flex:0 0 auto;padding:11px 12px}
+.view{display:none}
+.view.on{display:block}
+
+/* slides gallery */
+.part{margin:22px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media (min-width:700px){ .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))} }
+.tile{display:block;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:#fff}
+.tile span{display:block;font-size:13.5px;line-height:1.3;margin-top:5px}
+.tile span b{color:var(--blue);margin-right:4px}
+.tile:focus-visible img{outline:3px solid var(--orange);outline-offset:2px}
+.deckbtn{display:inline-block;margin:4px 0 6px;font-weight:600}
+
+/* one slide, big */
+.lb{position:fixed;inset:0;z-index:20;background:var(--shade);display:none;flex-direction:column;align-items:center;justify-content:center;
+    padding:calc(12px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom))}
+.lb.on{display:flex}
+.lb figure{margin:0;width:min(100%,1100px);display:flex;flex-direction:column;gap:10px}
+.lb img{width:100%;height:auto;max-height:70vh;object-fit:contain;background:#fff;border-radius:8px}
+.lb figcaption{color:#fff;font-size:16px;line-height:1.35}
+.lb figcaption b{color:#FFB37A;margin-right:6px}
+.lb .acts{display:flex;flex-wrap:wrap;gap:8px}
+.lb .acts a,.lb .acts button{flex:1 1 140px;min-height:46px;border-radius:10px;font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;padding:10px}
+.lb .ask{background:var(--orange);color:#fff}
+.lb .open{background:#fff;color:#1F1E1B}
+.lb .nav{display:flex;gap:8px;width:min(100%,1100px)}
+.lb .nav button{flex:1;min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.lb .x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
+
+/* the question form */
+.how{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px;padding:0;list-style:none}
 .how li{flex:1 1 160px;background:var(--card);border-radius:var(--radius);padding:10px 12px;font-size:14.5px;line-height:1.35}
 .how li b{display:block;color:var(--blue);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 form{display:grid;gap:16px}
 .field{display:grid;gap:6px}
-label,.legend{font-weight:600;font-size:15.5px}
+label{font-weight:600;font-size:15.5px}
 .opt{font-weight:400;color:var(--muted);font-size:14px}
 .hint{color:var(--muted);font-size:13.5px;margin:0}
-input[type=text],input[type=email],input[type=number],select,textarea{
+input[type=text],input[type=email],select,textarea{
   width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);
   border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;min-height:48px;
   appearance:none;-webkit-appearance:none;transition:border-color .15s,box-shadow .15s}
@@ -48,16 +100,19 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .field.bad input,.field.bad textarea{border-color:var(--red)}
 .err{color:var(--red);font-size:13.5px;margin:0}
 .err:empty{display:none}
-.row2{display:grid;grid-template-columns:1fr;gap:16px}
-@media (min-width:560px){ .row2{grid-template-columns:2fr 1fr} .wrap{padding-top:36px} }
 .count{justify-self:end;color:var(--muted);font-size:12.5px;margin-top:-2px}
+.preview{display:none;gap:8px;background:var(--card);border-radius:var(--radius);padding:10px}
+.preview.on{display:grid}
+.preview button{border:0;padding:0;background:none;cursor:zoom-in}
+.preview img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:#fff}
+.preview p{margin:0;font-size:14px}
+.preview p b{color:var(--blue)}
 .check{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border-radius:var(--radius);padding:12px;cursor:pointer;font-weight:400;font-size:15px}
 .check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--blue)}
-button{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:12px;min-height:54px;padding:14px 18px;cursor:pointer;
+.send{font:inherit;font-weight:600;font-size:17px;border:0;border-radius:12px;min-height:54px;padding:14px 18px;cursor:pointer;
   background:var(--blue);color:var(--blue-ink);width:100%;touch-action:manipulation}
-button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-button[disabled]{opacity:.6;cursor:progress}
-button.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.send:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.send[disabled]{opacity:.6;cursor:progress}
 .privacy{font-size:13.5px;color:var(--muted);margin:2px 0 0}
 .status{border-radius:var(--radius);padding:14px 16px;margin:0;font-size:15.5px}
 .status:empty{display:none}
@@ -66,29 +121,67 @@ button.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--b
 .status.bad{background:color-mix(in srgb,var(--red) 12%,transparent);border-left:4px solid var(--red)}
 .done{display:none;gap:14px}
 .done.show{display:grid}
-.done h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:6px 0 0}
+.done h2{font-size:30px;margin:6px 0 0}
 .sent{background:var(--card);border-radius:var(--radius);padding:12px 14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
-footer a{color:var(--blue)}
 footer p{margin:4px 0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <p class="eyebrow"><b>IEEE BigData 2026</b> · Tutorial ProT219</p>
-  <h1>Ask us a question</h1>
-  <p class="sub">Uncertainty Quantification for Dynamical Networks</p>
-</header>
 
+<!-- the two choices -->
+<section class="view" id="v-home">
+<div class="wrap">
+  <p class="eyebrow"><b>IEEE BigData 2026</b> · Tutorial ProT219</p>
+  <h1>Uncertainty Quantification for Dynamical Networks</h1>
+  <p class="sub">Marouane Benbrahim, Tamanna Rashme and Zhiqian Chen</p>
+  <div class="choices">
+    <a class="choice" href="#slides">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 33v7M16 41h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M12 27l7-8 6 5 6-9 6 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <b>See the slides</b><span>All 64 slides on your phone. Tap one to see it big.</span>
+    </a>
+    <a class="choice" href="#ask">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H22l-9 7v-7H8a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M20 18.5a4 4 0 1 1 5.5 3.7c-1 .5-1.5 1.2-1.5 2.3v.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="29" r="1.7" fill="currentColor"/></svg>
+      <b>Ask a question</b><span>About the whole tutorial or one slide. We answer by email.</span>
+    </a>
+  </div>
+  <p class="small">You can switch between the two at any time. The page stays up after the tutorial.</p>
+  <footer>
+    <p><a href="../">The full slides, as presented</a> · <a href="../refs.html">Every paper cited, with links</a></p>
+    <p>Rochester Institute of Technology · Mississippi State University</p>
+  </footer>
+</div>
+</section>
+
+<!-- the bar shown inside the two views -->
+<nav class="bar" id="bar" hidden>
+  <div class="in">
+    <a class="home" href="#" aria-label="Back to the two choices">⌂</a>
+    <a href="#slides" id="b-slides">See the slides</a>
+    <a href="#ask" id="b-ask">Ask a question</a>
+  </div>
+</nav>
+
+<!-- the slides -->
+<section class="view" id="v-slides">
+<div class="wrap wide">
+  <h2>The slides</h2>
+  <p class="small" style="margin:0">Tap a slide to see it big. From there you can ask a question about it.</p>
+  <a class="deckbtn" href="../">Open the full slides, as presented</a> <span class="small">(best on a computer, or with the phone turned sideways)</span>
+  <div id="gallery"><p class="small" id="g-wait">Loading the slides…</p></div>
+</div>
+</section>
+
+<!-- the question form -->
+<section class="view" id="v-ask">
+<div class="wrap">
+<h2>Ask us a question</h2>
 <ul class="how">
   <li><b>1. Ask</b>During the tutorial or after it. Ask as many questions as you like.</li>
   <li><b>2. We answer</b>After the session, by email, to every question.</li>
 </ul>
-
-<main>
 <form id="ask" novalidate>
   <div class="field" id="f-name">
     <label for="name">Your name</label>
@@ -105,28 +198,30 @@ footer p{margin:4px 0}
     <label for="affiliation">Affiliation <span class="opt">(optional)</span></label>
     <input id="affiliation" name="affiliation" type="text" autocomplete="organization" maxlength="200">
   </div>
-  <div class="row2">
-    <div class="field">
-      <label for="topic">Your question is about</label>
-      <select id="topic" name="topic">
-        <option>The whole tutorial</option>
-        <option>Part 0 · Why it matters, what UQ is</option>
-        <option>Part 1 · Sampling</option>
-        <option>Part 2 · Parameter inference</option>
-        <option>Part 3 · Graph uncertainty</option>
-        <option>Part 4 · Data assimilation</option>
-        <option>Part 5 · Calibration</option>
-        <option>Part 6 · Source inference</option>
-        <option>Part 7 · Decision under risk</option>
-        <option>Part 8 · Which method when, tools, reading</option>
-        <option>Code, data or slides</option>
-        <option>Something else</option>
-      </select>
+  <div class="field">
+    <label for="slide">Is it about one slide? <span class="opt">(optional)</span></label>
+    <select id="slide" name="slide"><option value="">No, not one slide</option></select>
+    <div class="preview" id="preview" aria-live="polite">
+      <button type="button" id="pv-open" aria-label="See this slide big"><img id="pv-img" alt=""></button>
+      <p id="pv-cap"></p>
     </div>
-    <div class="field" id="f-slide">
-      <label for="slide">Slide <span class="opt">(optional)</span></label>
-      <input id="slide" name="slide" type="number" inputmode="numeric" min="1" max="64" placeholder="1–64">
-    </div>
+  </div>
+  <div class="field">
+    <label for="topic">Your question is about</label>
+    <select id="topic" name="topic">
+      <option>The whole tutorial</option>
+      <option>Part 0 · Why it matters, what UQ is</option>
+      <option>Part 1 · Sampling</option>
+      <option>Part 2 · Parameter inference</option>
+      <option>Part 3 · Graph uncertainty</option>
+      <option>Part 4 · Data assimilation</option>
+      <option>Part 5 · Calibration</option>
+      <option>Part 6 · Source inference</option>
+      <option>Part 7 · Decision under risk</option>
+      <option>Part 8 · Which method when, tools, reading</option>
+      <option>Code, data or slides</option>
+      <option>Something else</option>
+    </select>
   </div>
   <div class="field" id="f-question">
     <label for="question">Your question</label>
@@ -142,60 +237,155 @@ footer p{margin:4px 0}
     <label for="website">Leave this empty</label>
     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
-  <button id="send" type="submit">Send my question</button>
+  <button class="send" id="send" type="submit">Send my question</button>
   <p class="status" id="status" role="status" aria-live="polite"></p>
   <p class="privacy">We use your name and email only to answer your question. We do not share them and we do not add you to any list.</p>
 </form>
 
-<section class="done" id="done" aria-live="polite">
+<div class="done" id="done" aria-live="polite">
   <h2>Thank you.</h2>
   <p id="done-msg" style="margin:0">We received your question. We will answer it by email after the tutorial.</p>
   <div class="sent" id="sent"></div>
-  <button id="again" type="button">Ask another question</button>
+  <button class="send" id="again" type="button">Ask another question</button>
+</div>
+</div>
 </section>
-</main>
 
-<footer>
-  <p><a href="../">The slides</a> · <a href="../refs.html">References</a></p>
-  <p>Marouane Benbrahim and Zhiqian Chen (Rochester Institute of Technology) · Tamanna Rashme (Mississippi State University)</p>
-</footer>
+<!-- one slide, big -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Slide">
+  <button class="x" id="lb-x" type="button" aria-label="Close">×</button>
+  <figure>
+    <img id="lb-img" alt="">
+    <figcaption id="lb-cap"></figcaption>
+    <div class="acts">
+      <button class="ask" id="lb-ask" type="button">Ask about this slide</button>
+      <a class="open" id="lb-open" href="../">Open it in the full slides</a>
+    </div>
+  </figure>
+  <div class="nav" style="margin-top:10px">
+    <button id="lb-prev" type="button">← Previous</button>
+    <button id="lb-next" type="button">Next →</button>
+  </div>
 </div>
 
 <script>
 (function () {
   "use strict";
-  // The address of the Google Apps Script web app that writes each question into the Google Sheet.
-  // Paste it here after deploying the script (see the setup notes). Until then the page cannot send.
+  // The Google Apps Script web app that writes each question into the presenters' Google Sheet.
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbymLQeprv4aLr8qfid_RYscbXD-FEGpQgR2c4K2RLvUfv0Lvy_umj8jyOfrRZtpOwprhA/exec";
-
-  // For a local test only: ?endpoint=http://127.0.0.1:.../ is honoured on localhost, never on the public site,
-  // so nobody can send a link that makes this page post emails somewhere else.
+  // For a local test only: ?endpoint=... is honoured on localhost, never on the public site.
   var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var q = new URLSearchParams(location.search);
   if (local && q.get("endpoint")) ENDPOINT = q.get("endpoint");
 
   var $ = function (id) { return document.getElementById(id); };
+  var PARTS = ["Why it matters, and what UQ is", "Sampling", "Parameter inference", "Graph uncertainty", "Data assimilation",
+               "Calibration", "Source inference", "Decision under risk", "The map: which method when, tools, reading"];
+  var SLIDES = [];                                  // [{n, i, part, title}] from slides.json
+  var pic = function (n, big) { return "slides/" + (big ? "s" : "t") + (n < 10 ? "0" : "") + n + ".jpg"; };
+  var deckLink = function (s) { return "../#/" + s.i; };
+
+  // ---------- the three views: home, slides, ask (the address ends in #slides or #ask) ----------
+  function route() {
+    var h = location.hash.replace("#", ""), v = h === "slides" || h === "ask" ? h : "home";
+    ["home", "slides", "ask"].forEach(function (k) { $("v-" + k).classList.toggle("on", k === v); });
+    $("bar").hidden = v === "home";
+    $("b-slides").toggleAttribute("aria-current", v === "slides"); if (v === "slides") $("b-slides").setAttribute("aria-current", "page");
+    $("b-ask").toggleAttribute("aria-current", v === "ask"); if (v === "ask") $("b-ask").setAttribute("aria-current", "page");
+    if (v === "slides") buildGallery();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+
+  // ---------- the slides ----------
+  var built = false;
+  function buildGallery() {
+    if (built || !SLIDES.length) return; built = true;
+    var g = $("gallery"); g.textContent = ""; var part = -1, grid = null;
+    SLIDES.forEach(function (s, k) {
+      if (s.part !== part) {
+        part = s.part;
+        var h = document.createElement("p"); h.className = "part"; h.textContent = "Part " + part + " · " + PARTS[part]; g.appendChild(h);
+        grid = document.createElement("div"); grid.className = "grid"; g.appendChild(grid);
+      }
+      var b = document.createElement("button"); b.type = "button"; b.className = "tile";
+      var im = document.createElement("img"); im.loading = "lazy"; im.decoding = "async"; im.src = pic(s.n); im.alt = "Slide " + s.n; im.width = 480; im.height = 270;
+      var sp = document.createElement("span"), nb = document.createElement("b"); nb.textContent = s.n; sp.appendChild(nb); sp.appendChild(document.createTextNode(s.title));
+      b.appendChild(im); b.appendChild(sp); b.addEventListener("click", function () { openSlide(k); });
+      grid.appendChild(b);
+    });
+  }
+
+  // ---------- one slide, big ----------
+  var cur = -1, lastFocus = null;
+  function openSlide(k) {
+    if (!SLIDES.length) return;
+    cur = (k + SLIDES.length) % SLIDES.length; var s = SLIDES[cur];
+    $("lb-img").src = pic(s.n, true); $("lb-img").alt = "Slide " + s.n + ": " + s.title;
+    $("lb-cap").textContent = ""; var b = document.createElement("b"); b.textContent = "Slide " + s.n; $("lb-cap").appendChild(b); $("lb-cap").appendChild(document.createTextNode(s.title));
+    $("lb-open").href = deckLink(s);
+    if (!$("lb").classList.contains("on")) { lastFocus = document.activeElement; $("lb").classList.add("on"); document.body.style.overflow = "hidden"; $("lb-x").focus(); }
+    var nx = SLIDES[(cur + 1) % SLIDES.length]; (new Image()).src = pic(nx.n, true);
+  }
+  function closeSlide() { $("lb").classList.remove("on"); document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); }
+  $("lb-x").addEventListener("click", closeSlide);
+  $("lb-prev").addEventListener("click", function () { openSlide(cur - 1); });
+  $("lb-next").addEventListener("click", function () { openSlide(cur + 1); });
+  $("lb").addEventListener("click", function (e) { if (e.target === $("lb")) closeSlide(); });
+  $("lb-ask").addEventListener("click", function () { var n = SLIDES[cur].n; closeSlide(); pickSlide(n, true); location.hash = "ask"; setTimeout(function () { $("question").focus(); }, 60); });
+  document.addEventListener("keydown", function (e) {
+    if (!$("lb").classList.contains("on")) return;
+    if (e.key === "Escape") closeSlide(); else if (e.key === "ArrowRight") openSlide(cur + 1); else if (e.key === "ArrowLeft") openSlide(cur - 1);
+  });
+  var tx = null;                                   // swipe left or right to move between slides
+  $("lb").addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  $("lb").addEventListener("touchend", function (e) { if (tx === null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50) openSlide(cur + (dx < 0 ? 1 : -1)); });
+
+  // ---------- the slide picker in the form, with a preview ----------
+  var topicTouched = false;
+  $("topic").addEventListener("change", function () { topicTouched = true; });
+  function fillPicker() {
+    var sel = $("slide"), part = -1, og = null;
+    SLIDES.forEach(function (s) {
+      if (s.part !== part) { part = s.part; og = document.createElement("optgroup"); og.label = "Part " + part + " · " + PARTS[part]; sel.appendChild(og); }
+      var o = document.createElement("option"); o.value = s.n; o.textContent = s.n + " · " + s.title; og.appendChild(o);
+    });
+  }
+  function pickSlide(n, fromGallery) {
+    var s = SLIDES.filter(function (x) { return x.n === +n; })[0];
+    $("slide").value = s ? String(s.n) : "";
+    if (!s) { $("preview").classList.remove("on"); return; }
+    $("pv-img").src = pic(s.n, true); $("pv-img").alt = "Slide " + s.n + ": " + s.title;
+    $("pv-cap").textContent = ""; var b = document.createElement("b"); b.textContent = "Slide " + s.n + " · "; $("pv-cap").appendChild(b); $("pv-cap").appendChild(document.createTextNode(s.title + ". Tap the picture to see it big."));
+    $("preview").classList.add("on");
+    if (!topicTouched || fromGallery) $("topic").selectedIndex = s.part + 1;
+  }
+  $("slide").addEventListener("change", function () { pickSlide(this.value); });
+  $("pv-open").addEventListener("click", function () { var n = +$("slide").value; SLIDES.forEach(function (s, k) { if (s.n === n) openSlide(k); }); });
+
+  fetch("slides.json").then(function (r) { return r.json(); }).then(function (list) {
+    SLIDES = list; fillPicker();
+    var want = q.get("slide"); if (want && /^\d{1,2}$/.test(want)) pickSlide(want);
+    if ($("v-slides").classList.contains("on")) buildGallery();
+  }).catch(function () {
+    $("gallery").textContent = ""; var p = document.createElement("p"); p.className = "small"; p.textContent = "The slide pictures did not load. Open the full slides with the link above."; $("gallery").appendChild(p);
+  });
+
+  // ---------- the question form ----------
   var form = $("ask"), btn = $("send"), status = $("status");
   var OUTBOX = "uq-ask-outbox", ME = "uq-ask-me";
   var store = {
     get: function (k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-
-  // Remember name, email and affiliation on this device only, so a second question is quick.
   var me = store.get(ME, {});
   ["name", "email", "affiliation"].forEach(function (k) { if (me[k]) $(k).value = me[k]; });
-  if (q.get("slide") && /^\d{1,2}$/.test(q.get("slide"))) $("slide").value = q.get("slide");
 
   var qa = $("question"), count = $("count");
   function upd() { count.textContent = qa.value.length + " / 2000"; }
   qa.addEventListener("input", upd); upd();
-
   function say(cls, text) { status.className = "status " + (cls || ""); status.textContent = text || ""; }
-  function err(id, text) {
-    $("e-" + id).textContent = text || "";
-    $("f-" + id).classList.toggle("bad", !!text);
-  }
+  function err(id, text) { $("e-" + id).textContent = text || ""; $("f-" + id).classList.toggle("bad", !!text); }
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function check() {
     var ok = true, first = null;
@@ -206,28 +396,21 @@ footer p{margin:4px 0}
     if (first) $(first).focus();
     return ok;
   }
-  ["name", "email", "question"].forEach(function (id) {
-    $(id).addEventListener("input", function () { if ($("f-" + id).classList.contains("bad")) err(id, ""); });
-  });
-
+  ["name", "email", "question"].forEach(function (id) { $(id).addEventListener("input", function () { if ($("f-" + id).classList.contains("bad")) err(id, ""); }); });
   function uid() {
-    var a = new Uint8Array(9); (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach(function (_, i) { a[i] = Math.random() * 256; });
+    var a = new Uint8Array(9); if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a); else for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256;
     return Date.now().toString(36) + "-" + Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
   }
-
-  // Send one question. The script answers {ok:true}. The same id sent twice is stored once,
-  // so a retry after a lost connection never makes a duplicate.
+  // Send one question; the script answers {ok:true}. The same id sent twice is stored once, so a retry never makes a duplicate.
   function post(item) {
-    var body = new URLSearchParams(item).toString();
     var ctl = "AbortController" in window ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
-    return fetch(ENDPOINT, { method: "POST", body: body, headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ctl ? ctl.signal : undefined })
+    return fetch(ENDPOINT, { method: "POST", body: new URLSearchParams(item).toString(), headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); })
       .then(function (j) { clearTimeout(timer); if (!j || !j.ok) throw new Error((j && j.error) || "refused"); return j; },
             function (e) { clearTimeout(timer); throw e; });
   }
-
-  // Questions that could not be sent wait on the device and go out when the connection is back.
+  // Questions that could not be sent wait on the phone and go out when the connection is back.
   function flush() {
     var box = store.get(OUTBOX, []);
     if (!box.length || !ENDPOINT || !navigator.onLine) return Promise.resolve(box.length);
@@ -238,48 +421,45 @@ footer p{margin:4px 0}
     }, function () { return store.get(OUTBOX, []).length; });
   }
   function showWaiting(n) {
-    if (n > 0 && form.style.display !== "none") say("wait", n === 1 ? "One question is saved on this phone and will be sent when the connection is back. Keep this page open, or open it again later." : n + " questions are saved on this phone and will be sent when the connection is back. Keep this page open, or open it again later.");
+    if (n > 0 && form.style.display !== "none") say("wait", (n === 1 ? "One question is" : n + " questions are") + " saved on this phone and will be sent when the connection is back. Keep this page open, or open it again later.");
   }
   window.addEventListener("online", function () { flush().then(function (n) { if (n === 0) say("ok", "Your saved question was sent."); else showWaiting(n); }); });
   setInterval(function () { if (store.get(OUTBOX, []).length) flush(); }, 30000);
   flush().then(showWaiting);
 
   form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    say();
+    ev.preventDefault(); say();
     if ($("website").value) return;                 // a robot filled the hidden field
     if (!check()) return;
     var item = {
-      id: uid(),
-      name: $("name").value.trim(), email: $("email").value.trim(), affiliation: $("affiliation").value.trim(),
-      topic: $("topic").value, slide: $("slide").value.trim(), question: qa.value.trim(),
-      publish: $("publish").checked ? "yes" : "no", page: location.href.split("?")[0], lang: navigator.language || ""
+      id: uid(), name: $("name").value.trim(), email: $("email").value.trim(), affiliation: $("affiliation").value.trim(),
+      topic: $("topic").value, slide: $("slide").value, question: qa.value.trim(),
+      publish: $("publish").checked ? "yes" : "no", page: location.href.split(/[?#]/)[0], lang: navigator.language || ""
     };
     store.set(ME, { name: item.name, email: item.email, affiliation: item.affiliation });
-    if (!ENDPOINT) { say("bad", "This page is not connected yet. Please ask the presenters in person, or try again later."); return; }
     btn.disabled = true; btn.textContent = "Sending…";
     post(item).then(function () { finish(item, true); }, function () {
-      var box = store.get(OUTBOX, []); box.push(item); store.set(OUTBOX, box);
-      finish(item, false);
+      var box = store.get(OUTBOX, []); box.push(item); store.set(OUTBOX, box); finish(item, false);
     });
   });
-
   function finish(item, sent) {
     btn.disabled = false; btn.textContent = "Send my question";
     $("done-msg").textContent = sent
       ? "We received your question. We will answer it by email after the tutorial, at " + item.email + "."
       : "The connection is weak, so your question is saved on this phone. It will be sent automatically when the connection is back. Please open this page again later if you close it.";
-    $("sent").textContent = (item.slide ? "Slide " + item.slide + " · " : "") + item.topic + "\n\n" + item.question;
+    var s = SLIDES.filter(function (x) { return String(x.n) === item.slide; })[0];
+    $("sent").textContent = (s ? "Slide " + s.n + " · " + s.title + "\n" : "") + item.topic + "\n\n" + item.question;
     form.style.display = "none"; say();
-    $("done").classList.add("show");
-    $("done").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("done").classList.add("show"); window.scrollTo(0, 0);
   }
   $("again").addEventListener("click", function () {
-    qa.value = ""; $("slide").value = ""; $("publish").checked = false; upd();
+    qa.value = ""; $("publish").checked = false; pickSlide(""); topicTouched = false; $("topic").selectedIndex = 0; upd();
     $("done").classList.remove("show"); form.style.display = "";
-    flush().then(showWaiting);
-    qa.focus();
+    flush().then(showWaiting); qa.focus();
   });
+
+  if (q.get("slide") && !location.hash) history.replaceState(null, "", "#ask");   // a link that names a slide opens the form
+  route();
 })();
 </script>
 </body>

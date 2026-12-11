@@ -53,7 +53,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;marg
 .view.on{display:block}
 
 /* slides gallery */
-.part{margin:22px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.part{margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);font-size:21px;line-height:1.25;font-weight:700;color:var(--ink)}
+.part b{color:var(--blue);margin-right:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 @media (min-width:700px){ .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))} }
 .tile{display:block;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
@@ -78,6 +79,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;marg
 .lb .open{background:#fff;color:#1F1E1B}
 .lb .nav{display:flex;gap:8px;width:min(100%,1100px)}
 .lb .nav button{flex:1;min-height:46px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+/* phone held sideways: keep the picture and all the buttons on the screen */
+@media (max-height:520px){ .lb{justify-content:flex-start;overflow-y:auto} .lb img{max-height:calc(100dvh - 140px)} .lb figure{gap:6px} .lb .acts a,.lb .acts button,.lb .nav button{min-height:40px;padding:6px 10px} .lb .nav{margin-top:6px!important} .lb figcaption{font-size:14px} }
 .lb .x{position:absolute;top:calc(8px + env(safe-area-inset-top));right:10px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;cursor:pointer}
 
 /* the question form */
@@ -305,7 +308,7 @@ footer p{margin:4px 0}
     SLIDES.forEach(function (s, k) {
       if (s.part !== part) {
         part = s.part;
-        var h = document.createElement("p"); h.className = "part"; h.textContent = "Part " + part + " · " + PARTS[part]; g.appendChild(h);
+        var h = document.createElement("h3"); h.className = "part"; var hb = document.createElement("b"); hb.textContent = "Part " + part; h.appendChild(hb); h.appendChild(document.createTextNode(" · " + PARTS[part])); g.appendChild(h);
         grid = document.createElement("div"); grid.className = "grid"; g.appendChild(grid);
       }
       var b = document.createElement("button"); b.type = "button"; b.className = "tile";

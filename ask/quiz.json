@@ -1,0 +1,101 @@
+[
+ {
+  "id": "q1",
+  "n": 1,
+  "part": 0,
+  "q": "We collect much more data about the virus. Which uncertainty gets smaller?",
+  "choices": [
+   "Luck (aleatoric)",
+   "Not knowing (epistemic)",
+   "Both of them"
+  ]
+ },
+ {
+  "id": "q2",
+  "n": 2,
+  "part": 1,
+  "q": "We run the same outbreak 2000 times. What does the chart of final sizes look like?",
+  "choices": [
+   "One hill, around 43 people",
+   "Two hills: it dies out early, or it sweeps the ward",
+   "Flat: every size is equally likely"
+  ]
+ },
+ {
+  "id": "q3",
+  "n": 3,
+  "part": 2,
+  "q": "What explains most of the spread in how big the outbreak gets?",
+  "choices": [
+   "β, how contagious the virus is",
+   "Who patient zero is",
+   "Luck"
+  ]
+ },
+ {
+  "id": "q4",
+  "n": 4,
+  "part": 3,
+  "q": "The badges missed about a third of the contacts. We forecast with the badge graph only. What happens?",
+  "choices": [
+   "The band is too low: the real outbreak runs above it",
+   "The band is too high",
+   "No difference"
+  ]
+ },
+ {
+  "id": "q5",
+  "n": 5,
+  "part": 4,
+  "q": "The model says 18 sick people, give or take 5. The tests say 26, give or take 3. What is the best mix?",
+  "choices": [
+   "18: trust the model",
+   "22: exactly the middle",
+   "About 24: closer to the tests"
+  ]
+ },
+ {
+  "id": "q6",
+  "n": 6,
+  "part": 5,
+  "q": "A simple model gives bands that claim “90% sure”. On test days, how often was the truth inside?",
+  "choices": [
+   "About 90%",
+   "62%",
+   "100%"
+  ]
+ },
+ {
+  "id": "q7",
+  "n": 7,
+  "part": 6,
+  "q": "Over a hundred outbreaks, how often was the single most likely suspect really patient zero?",
+  "choices": [
+   "70%",
+   "30%",
+   "6%"
+  ]
+ },
+ {
+  "id": "q8",
+  "n": 8,
+  "part": 7,
+  "q": "We vaccinate the 8 people with the most contacts. What falls more?",
+  "choices": [
+   "The average outbreak",
+   "The bad day (the worst 10%)",
+   "Both fall the same"
+  ]
+ },
+ {
+  "id": "q9",
+  "n": 9,
+  "part": 8,
+  "q": "Today, 15 bands claimed “90% sure”. How many held the truth less often than they promised?",
+  "choices": [
+   "None",
+   "4",
+   "All 15"
+  ]
+ }
+]

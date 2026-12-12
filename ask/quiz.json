@@ -1,101 +1,67 @@
 [
  {
-  "id": "q1",
+  "id": "q11",
   "n": 1,
-  "part": 0,
-  "q": "We collect much more data about the virus. Which uncertainty gets smaller?",
-  "choices": [
-   "Luck (aleatoric)",
-   "Not knowing (epistemic)",
-   "Both of them"
-  ]
- },
- {
-  "id": "q2",
-  "n": 2,
   "part": 1,
-  "q": "We run the same outbreak 2000 times. What does the chart of final sizes look like?",
+  "q": "You flip a coin 10 times, then 10 times again. Do you get the same number of heads both times?",
   "choices": [
-   "One hill, around 43 people",
-   "Two hills: it dies out early, or it sweeps the ward",
-   "Flat: every size is equally likely"
-  ]
+   "Yes, always the same",
+   "Usually not: same coin, different results",
+   "Only if you flip it exactly the same way"
+  ],
+  "answer": "B",
+  "why": "Usually not. Same coin, same rules, different results: that is luck. Our ward does the same."
  },
  {
-  "id": "q3",
-  "n": 3,
+  "id": "q12",
+  "n": 2,
   "part": 2,
-  "q": "What explains most of the spread in how big the outbreak gets?",
+  "q": "A friend’s dice shows a six three times in a row. What do you think?",
   "choices": [
-   "β, how contagious the virus is",
-   "Who patient zero is",
-   "Luck"
-  ]
+   "Just luck: the dice is fair",
+   "Maybe it is loaded: throw it more and see",
+   "It is surely loaded"
+  ],
+  "answer": "B",
+  "why": "Maybe loaded. Each throw changes what we believe a little. More throws, more sure. That is Bayes’ rule."
  },
  {
-  "id": "q4",
-  "n": 4,
-  "part": 3,
-  "q": "The badges missed about a third of the contacts. We forecast with the badge graph only. What happens?",
-  "choices": [
-   "The band is too low: the real outbreak runs above it",
-   "The band is too high",
-   "No difference"
-  ]
- },
- {
-  "id": "q5",
-  "n": 5,
+  "id": "q13",
+  "n": 3,
   "part": 4,
-  "q": "The model says 18 sick people, give or take 5. The tests say 26, give or take 3. What is the best mix?",
+  "q": "Your watch says 10:00. Your phone says 10:06. The phone is usually more exact. What time do you believe?",
   "choices": [
-   "18: trust the model",
-   "22: exactly the middle",
-   "About 24: closer to the tests"
-  ]
+   "10:00: the watch",
+   "10:03: exactly the middle",
+   "About 10:05: closer to the phone"
+  ],
+  "answer": "C",
+  "why": "Closer to the phone. Mix the two, and trust the more exact one more. That is the Kalman filter."
  },
  {
-  "id": "q6",
-  "n": 6,
+  "id": "q14",
+  "n": 4,
   "part": 5,
-  "q": "A simple model gives bands that claim “90% sure”. On test days, how often was the truth inside?",
+  "q": "A friend often says “I am 90% sure”. You checked: they were right only 6 times out of 10. Next time they say 90%?",
   "choices": [
-   "About 90%",
-   "62%",
-   "100%"
-  ]
+   "Believe 90%",
+   "Treat it as about 60%, or ask for a wider guess",
+   "Never believe them again"
+  ],
+  "answer": "B",
+  "why": "Use their past mistakes to correct the next promise. Part 5 does this to any model, in three lines."
  },
  {
-  "id": "q7",
-  "n": 7,
-  "part": 6,
-  "q": "Over a hundred outbreaks, how often was the single most likely suspect really patient zero?",
-  "choices": [
-   "70%",
-   "30%",
-   "6%"
-  ]
- },
- {
-  "id": "q8",
-  "n": 8,
+  "id": "q15",
+  "n": 5,
   "part": 7,
-  "q": "We vaccinate the 8 people with the most contacts. What falls more?",
+  "q": "You buy food for a party. Usually 20 guests come, but some years 35 come. How much food do you buy?",
   "choices": [
-   "The average outbreak",
-   "The bad day (the worst 10%)",
-   "Both fall the same"
-  ]
- },
- {
-  "id": "q9",
-  "n": 9,
-  "part": 8,
-  "q": "Today, 15 bands claimed “90% sure”. How many held the truth less often than they promised?",
-  "choices": [
-   "None",
-   "4",
-   "All 15"
-  ]
+   "For 20: the usual number",
+   "For about 35: a big year is still fine",
+   "For 100, just in case"
+  ],
+  "answer": "B",
+  "why": "Plan for the bad day, not the average day. Part 7 chooses whom to vaccinate the same way."
  }
 ]

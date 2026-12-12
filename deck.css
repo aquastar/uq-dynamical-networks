@@ -508,3 +508,8 @@ ul.pts li.unk b,ul.pts li.unk{color:var(--red)}
 .card ul.pts{font-size:24px;color:var(--muted)}
 .thm ul.pts,.lede ul.pts{font-size:inherit}
 .reveal section.slide.quizslide{padding-bottom:62px;gap:18px}.qz-choices{gap:16px}
+
+.qz-n:empty{visibility:hidden}.qz-total{min-height:52px}
+.quizslide .qz-n{min-width:60px}
+.qz-timer{margin:6px 0 0;font-size:24px;color:var(--muted)}.qz-timer b{font:700 44px/1 var(--mono);color:var(--blue);margin-right:4px}
+.qz-timer.over{font:700 40px/1 var(--mono);color:var(--orange)}

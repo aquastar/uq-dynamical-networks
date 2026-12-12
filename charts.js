@@ -986,8 +986,10 @@ a day, on average`, -60, -90, C.muted, 18);
   let timer = null, busy = false;
   const paint = (s, o) => {
     s.classList.remove("qz-off");
-    const n = o.n || 0; s.querySelector(".qz-total b").textContent = n;
-    s.querySelectorAll(".qz-choices li").forEach(li => { const c = o[li.dataset.k] || 0; li.querySelector(".qz-n").textContent = c; li.querySelector(".qz-bar i").style.width = (n ? 100 * c / n : 0) + "%"; });
+    // fewer than 3 answers: no empty bars and no "0 answers" on the big screen, just "Answers coming in…"
+    const n = o.n || 0, few = n < 3, tot = s.querySelector(".qz-total"); s.classList.toggle("qz-few", few);
+    tot.textContent = ""; if (few) tot.textContent = "Answers coming in…"; else { const b = document.createElement("b"); b.textContent = n; tot.appendChild(b); tot.appendChild(document.createTextNode(" answers")); }
+    s.querySelectorAll(".qz-choices li").forEach(li => { const c = o[li.dataset.k] || 0; li.querySelector(".qz-n").textContent = few ? "" : c; li.querySelector(".qz-bar i").style.width = (few ? 0 : 100 * c / n) + "%"; });
   };
   const poll = (s) => {
     if (busy) return; busy = true;
@@ -996,11 +998,18 @@ a day, on average`, -60, -90, C.muted, 18);
       .then(r => r.json()).then(o => { if (o && o.ok) paint(s, o); else s.classList.add("qz-off"); }, () => s.classList.add("qz-off"))
       .finally(() => { clearTimeout(t); busy = false; });
   };
+  // a 20-second countdown that starts by itself when the quiz slide opens (the answer still comes with one press)
+  let clock = null;
+  const countdown = (s) => {
+    clearInterval(clock); const t = s.querySelector(".qz-timer"); if (!t) return;
+    let left = 20; const show = () => { t.classList.toggle("over", left <= 0); t.textContent = ""; if (left > 0) { const b = document.createElement("b"); b.textContent = left; t.appendChild(b); t.appendChild(document.createTextNode(" seconds")); } else t.textContent = "Time!"; };
+    show(); clock = setInterval(() => { left--; show(); if (left <= 0) clearInterval(clock); }, 1000);
+  };
   const on = () => {
-    clearInterval(timer); timer = null;
+    clearInterval(timer); timer = null; clearInterval(clock);
     const s = Reveal.getCurrentSlide();
     if (!s || !s.dataset.quiz || /print-pdf/i.test(location.search)) return;
-    poll(s); timer = setInterval(() => poll(s), 3000);
+    countdown(s); poll(s); timer = setInterval(() => poll(s), 3000);
   };
   (function wait() { if (window.Reveal && Reveal.isReady && Reveal.isReady()) { Reveal.on("slidechanged", on); on(); } else setTimeout(wait, 100); })();
 })();

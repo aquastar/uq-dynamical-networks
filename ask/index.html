@@ -145,6 +145,11 @@ footer p{margin:4px 0}
 .qopt[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft)}
 .qopt[aria-pressed="true"] b{background:var(--orange);color:#fff}
 .qopt[disabled]{opacity:.6;cursor:progress}
+.qopt.locked{opacity:1;cursor:default}
+.qopt.locked:not(.right):not(.wrong){opacity:.55}
+.qopt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--field))}.qopt.right b{background:var(--green);color:#fff}
+.qopt.wrong{border-color:var(--red)}.qopt.wrong b{background:var(--red);color:#fff}
+.qres{font-weight:700}
 .qnext{margin-top:14px}
 .qnext[hidden]{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -281,7 +286,7 @@ footer p{margin:4px 0}
 <section class="view" id="v-quiz">
 <div class="wrap">
   <h2>Quiz</h2>
-  <p class="small" style="margin:0 0 6px">The slide on the big screen says which question. Tap your answer: the results appear on the screen. You can change your answer.</p>
+  <p class="small" style="margin:0 0 6px">The big screen says which question. One tap: you see right away if you are right, and the room’s answers appear on the screen.</p>
   <div class="qtabs" id="qtabs" role="group" aria-label="Questions"></div>
   <div class="qcard" id="qcard" hidden>
     <p class="eyebrow" id="q-part"></p>
@@ -523,10 +528,18 @@ footer p{margin:4px 0}
     var box = $("q-opts"); box.textContent = "";
     z.choices.forEach(function (c, j) {
       var L = "ABC".charAt(j), b = document.createElement("button"); b.type = "button"; b.className = "qopt"; b.setAttribute("aria-pressed", a[z.id] === L ? "true" : "false");
+      if (a[z.id]) { b.disabled = true; b.classList.add("locked"); if (L === z.answer) b.classList.add("right"); else if (L === a[z.id]) b.classList.add("wrong"); }
       var lb = document.createElement("b"); lb.textContent = L; var t = document.createElement("span"); t.textContent = c; b.appendChild(lb); b.appendChild(t);
       b.addEventListener("click", function () { vote(z, L); }); box.appendChild(b);
     });
-    qsay(a[z.id] ? "ok" : "", a[z.id] ? "Your answer: " + a[z.id] + ". Look at the big screen." : "");
+    if (!a[z.id]) qsay("", "");
+    else if (!z.answer) qsay("ok", "Your answer: " + a[z.id] + ". Look at the big screen.");
+    else {
+      var right = a[z.id] === z.answer, st = $("q-status"); st.className = "status " + (right ? "ok" : "bad"); st.textContent = "";
+      var h = document.createElement("span"); h.className = "qres";
+      h.textContent = right ? "✓ Correct! " : "✗ Not quite. The answer is " + z.answer + ": " + z.choices["ABC".indexOf(z.answer)] + ". ";
+      st.appendChild(h); st.appendChild(document.createTextNode(z.why || ""));
+    }
     $("q-next").hidden = !a[z.id] || k === QUIZ.length - 1;
     $("qcard").hidden = false; $("q-wait").hidden = true;
   }

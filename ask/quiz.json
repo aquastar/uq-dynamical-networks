@@ -1,7 +1,8 @@
 [
  {
-  "id": "q11",
+  "id": "q21",
   "n": 1,
+  "sub": 1,
   "part": 1,
   "q": "You flip a coin 10 times, then 10 times again. Do you get the same number of heads both times?",
   "choices": [
@@ -13,8 +14,23 @@
   "why": "Usually not. Same coin, same rules, different results: that is luck. Our ward does the same."
  },
  {
-  "id": "q12",
+  "id": "q22",
+  "n": 1,
+  "sub": 2,
+  "part": 1,
+  "q": "Two classrooms of 30 children. On Monday, one child in each room has the flu. By Friday, how many are sick?",
+  "choices": [
+   "The same number in both rooms",
+   "It can be very different: a few in one room, many in the other",
+   "Always all 30 children"
+  ],
+  "answer": "B",
+  "why": "Same start, very different endings: chance decides who meets whom first."
+ },
+ {
+  "id": "q23",
   "n": 2,
+  "sub": 1,
   "part": 2,
   "q": "A friend’s dice shows a six three times in a row. What do you think?",
   "choices": [
@@ -26,8 +42,23 @@
   "why": "Maybe loaded. Each throw changes what we believe a little. More throws, more sure. That is Bayes’ rule."
  },
  {
-  "id": "q13",
+  "id": "q24",
+  "n": 2,
+  "sub": 2,
+  "part": 2,
+  "q": "Restaurant A has 5 stars from 2 reviews. Restaurant B has 4.6 stars from 500 reviews. Which score are you more sure about?",
+  "choices": [
+   "A: the score is higher",
+   "B: many more reviews",
+   "Both the same"
+  ],
+  "answer": "B",
+  "why": "B. More data, more sure. Two reviews leave a wide range of possible truths."
+ },
+ {
+  "id": "q25",
   "n": 3,
+  "sub": 1,
   "part": 4,
   "q": "Your watch says 10:00. Your phone says 10:06. The phone is usually more exact. What time do you believe?",
   "choices": [
@@ -39,8 +70,23 @@
   "why": "Closer to the phone. Mix the two, and trust the more exact one more. That is the Kalman filter."
  },
  {
-  "id": "q14",
+  "id": "q26",
+  "n": 3,
+  "sub": 2,
+  "part": 4,
+  "q": "Your car’s GPS loses the signal in a tunnel. How does the map keep showing where you are?",
+  "choices": [
+   "It stops until the signal is back",
+   "It guesses from your speed, then corrects when the signal returns",
+   "It jumps to a random place"
+  ],
+  "answer": "B",
+  "why": "Predict from what you know, then correct with new data. The filter does exactly this, every day."
+ },
+ {
+  "id": "q27",
   "n": 4,
+  "sub": 1,
   "part": 5,
   "q": "A friend often says “I am 90% sure”. You checked: they were right only 6 times out of 10. Next time they say 90%?",
   "choices": [
@@ -52,8 +98,23 @@
   "why": "Use their past mistakes to correct the next promise. Part 5 does this to any model, in three lines."
  },
  {
-  "id": "q15",
+  "id": "q28",
+  "n": 4,
+  "sub": 2,
+  "part": 5,
+  "q": "A weather app said “70% chance of rain” on 100 days. It rained on 40 of those days. Is the app honest?",
+  "choices": [
+   "Yes, it is close enough",
+   "No: it is too sure of rain",
+   "You cannot check a forecast"
+  ],
+  "answer": "B",
+  "why": "No. 70% should mean rain on about 70 of 100 days. Counting afterwards is the check."
+ },
+ {
+  "id": "q29",
   "n": 5,
+  "sub": 1,
   "part": 7,
   "q": "You buy food for a party. Usually 20 guests come, but some years 35 come. How much food do you buy?",
   "choices": [
@@ -63,5 +124,19 @@
   ],
   "answer": "B",
   "why": "Plan for the bad day, not the average day. Part 7 chooses whom to vaccinate the same way."
+ },
+ {
+  "id": "q30",
+  "n": 5,
+  "sub": 2,
+  "part": 7,
+  "q": "A rumour spreads in a school. You can talk to only 3 students to stop it. Whom do you pick?",
+  "choices": [
+   "3 students at random",
+   "The 3 students who talk to the most people",
+   "The 3 quietest students"
+  ],
+  "answer": "B",
+  "why": "The ones with the most contacts. They spread it the most. Part 7 vaccinates such people first."
  }
 ]

@@ -150,8 +150,15 @@ footer p{margin:4px 0}
 .qopt.right{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--field))}.qopt.right b{background:var(--green);color:#fff}
 .qopt.wrong{border-color:var(--red)}.qopt.wrong b{background:var(--red);color:#fff}
 .qres{font-weight:700}
-.qnext{margin-top:14px}
-.qnext[hidden]{display:none}
+.qlist{display:grid;gap:16px}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(20,18,14,.55);display:none;align-items:flex-end;justify-content:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+.ov.on{display:flex}
+.ovc{width:min(100%,560px);max-height:calc(100dvh - 24px);overflow-y:auto;background:var(--paper);border-radius:18px;padding:16px 16px 18px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.ovc h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;margin:6px 0 14px}
+.ovtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ovt{margin:0;font-size:16px;color:var(--muted)}.ovt b{font-size:30px;color:var(--orange);margin-right:4px}
+.ovx{border:0;background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.ovc .status{margin-top:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -174,7 +181,7 @@ footer p{margin:4px 0}
     </a>
     <a class="choice" href="#quiz">
       <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="15" cy="17" r="3" fill="currentColor"/><path d="M22 17h13M22 31h13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M11.5 31l3 3 5-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <b>Answer the quiz</b><span>Short questions during the talk. Tap A, B or C; the results appear on the big screen.</span>
+      <b>Answer the quiz</b><span>Keep this page open: each quiz pops up by itself during the talk. Tap A, B or C.</span>
     </a>
   </div>
   <p class="small">You can switch between them at any time. The page stays up after the tutorial.</p>
@@ -282,22 +289,26 @@ footer p{margin:4px 0}
 </div>
 </section>
 
-<!-- the quiz -->
+<!-- the quiz: only the quizzes already reached in the talk -->
 <section class="view" id="v-quiz">
 <div class="wrap">
   <h2>Quiz</h2>
-  <p class="small" style="margin:0 0 6px">The big screen says which question. One tap: you see right away if you are right, and the room’s answers appear on the screen.</p>
-  <div class="qtabs" id="qtabs" role="group" aria-label="Questions"></div>
-  <div class="qcard" id="qcard" hidden>
-    <p class="eyebrow" id="q-part"></p>
-    <h3 id="q-text"></h3>
-    <div class="qopts" id="q-opts"></div>
-    <p class="status" id="q-status" role="status" aria-live="polite" style="margin-top:14px"></p>
-    <button class="send qnext" id="q-next" type="button" hidden>Next question</button>
-  </div>
-  <p class="small" id="q-wait">Loading the questions…</p>
+  <p class="small" style="margin:0 0 12px">Each quiz pops up by itself when the speaker reaches it, on any page of this site. You have 30 seconds. One tap: you see right away if you are right.</p>
+  <p class="small" id="q-wait">The questions appear here during the talk, one by one. Keep this page open.</p>
+  <div id="qlist" class="qlist"></div>
 </div>
 </section>
+
+<!-- the live quiz, on top of any page -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Quiz">
+  <div class="ovc">
+    <div class="ovtop"><p class="ovt" id="ov-t"><b id="ov-left">30</b> seconds</p><button class="ovx" id="ov-x" type="button">Hide</button></div>
+    <p class="eyebrow qp"></p>
+    <h3 class="qt"></h3>
+    <div class="qopts qo"></div>
+    <p class="status qs" role="status" aria-live="polite"></p>
+  </div>
+</div>
 
 <!-- one slide, big -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Slide">
@@ -508,56 +519,86 @@ footer p{margin:4px 0}
     flush().then(showWaiting); qa.focus();
   });
 
-  // ---------- the quiz: one answer per question and phone (a later tap replaces it); the slide counts them ----------
-  var QUIZ = [], qcur = 0, DEV = "uq-ask-device", QANS = "uq-quiz-answers";
+  // ---------- the quiz: the speaker's slides open each quiz; it pops up on any page for 30 seconds, then hides ----------
+  var QUIZ = [], DEV = "uq-ask-device", QANS = "uq-quiz-answers", REACHED = [], LIVEQ = null, liveEnd = 0, tick = null, pollT = null, hidden = null;
   var device = store.get(DEV, ""); if (!device) { device = uid(); store.set(DEV, device); }
   function answers() { return store.get(QANS, {}); }
-  function showQuiz(k) {
-    if (!QUIZ.length) return;
+  function byId(id) { return QUIZ.filter(function (z) { return z.id === id; })[0]; }
+  function card() {
+    var c = document.createElement("div"); c.className = "qcard";
+    ["p.eyebrow qp", "h3.qt", "div.qopts qo", "p.status qs"].forEach(function (d) { var t = d.split("."), e = document.createElement(t[0]); e.className = t[1]; c.appendChild(e); });
+    return c;
+  }
+  function render(z, root) {
     var a = answers();
-    if (k === undefined) { k = 0; for (var j = 0; j < QUIZ.length; j++) if (!a[QUIZ[j].id]) { k = j; break; } if (QUIZ.every(function (z) { return a[z.id]; })) k = QUIZ.length - 1; }
-    qcur = k; var z = QUIZ[k];
-    var tabs = $("qtabs"); tabs.textContent = "";
-    QUIZ.forEach(function (x, j) {
-      var b = document.createElement("button"); b.type = "button"; b.textContent = x.n; b.setAttribute("aria-label", "Question " + x.n + (a[x.id] ? ", answered " + a[x.id] : ""));
-      if (a[x.id]) b.className = "qdone"; if (j === k) b.setAttribute("aria-current", "true");
-      b.addEventListener("click", function () { showQuiz(j); }); tabs.appendChild(b);
-    });
-    $("q-part").textContent = "Question " + z.n + " of " + QUIZ.length + " · Part " + z.part;
-    $("q-text").textContent = z.q;
-    var box = $("q-opts"); box.textContent = "";
+    root.querySelector(".qp").textContent = "Quiz " + z.n + " · question " + (z.sub || 1) + " of 2 · Part " + z.part;
+    root.querySelector(".qt").textContent = z.q;
+    var box = root.querySelector(".qo"); box.textContent = "";
     z.choices.forEach(function (c, j) {
       var L = "ABC".charAt(j), b = document.createElement("button"); b.type = "button"; b.className = "qopt"; b.setAttribute("aria-pressed", a[z.id] === L ? "true" : "false");
       if (a[z.id]) { b.disabled = true; b.classList.add("locked"); if (L === z.answer) b.classList.add("right"); else if (L === a[z.id]) b.classList.add("wrong"); }
       var lb = document.createElement("b"); lb.textContent = L; var t = document.createElement("span"); t.textContent = c; b.appendChild(lb); b.appendChild(t);
-      b.addEventListener("click", function () { vote(z, L); }); box.appendChild(b);
+      b.addEventListener("click", function () { vote(z, L, root); }); box.appendChild(b);
     });
-    if (!a[z.id]) qsay("", "");
-    else if (!z.answer) qsay("ok", "Your answer: " + a[z.id] + ". Look at the big screen.");
-    else {
-      var right = a[z.id] === z.answer, st = $("q-status"); st.className = "status " + (right ? "ok" : "bad"); st.textContent = "";
+    var st = root.querySelector(".qs"); st.className = "status qs"; st.textContent = "";
+    if (a[z.id]) {
+      var right = a[z.id] === z.answer; st.className = "status qs " + (right ? "ok" : "bad");
       var h = document.createElement("span"); h.className = "qres";
       h.textContent = right ? "✓ Correct! " : "✗ Not quite. The answer is " + z.answer + ": " + z.choices["ABC".indexOf(z.answer)] + ". ";
       st.appendChild(h); st.appendChild(document.createTextNode(z.why || ""));
     }
-    $("q-next").hidden = !a[z.id] || k === QUIZ.length - 1;
-    $("qcard").hidden = false; $("q-wait").hidden = true;
   }
-  function qsay(cls, text) { var st = $("q-status"); st.className = "status " + (cls || ""); st.textContent = text || ""; }
-  function vote(z, L) {
-    var btns = $("q-opts").querySelectorAll("button");
+  function vote(z, L, root) {
+    var btns = root.querySelectorAll(".qo button"), st = root.querySelector(".qs");
     Array.prototype.forEach.call(btns, function (b) { b.disabled = true; b.setAttribute("aria-pressed", b.firstChild.textContent === L ? "true" : "false"); });
-    qsay("wait", "Sending " + L + "…");
+    st.className = "status qs wait"; st.textContent = "Sending " + L + "…";
     post({ type: "quiz", quiz: z.id, choice: L, device: device, id: uid() }).then(function () {
-      var a = answers(); a[z.id] = L; store.set(QANS, a); showQuiz(QUIZ.indexOf(z));
+      var a = answers(); a[z.id] = L; store.set(QANS, a); refresh();
     }, function () {
       Array.prototype.forEach.call(btns, function (b) { b.disabled = false; });
-      qsay("bad", "Not sent. Check the connection, then tap your answer again.");
+      st.className = "status qs bad"; st.textContent = "Not sent. Check the connection, then tap your answer again.";
     });
   }
-  $("q-next").addEventListener("click", function () { showQuiz(Math.min(qcur + 1, QUIZ.length - 1)); window.scrollTo(0, 0); });
+  // the Quiz tab: only the quizzes the talk has reached, the newest first
+  function showQuiz() {
+    var host = $("qlist"); host.textContent = "";
+    var list = QUIZ.filter(function (z) { return REACHED.indexOf(z.id) >= 0; }).reverse();
+    $("q-wait").hidden = list.length > 0;
+    list.forEach(function (z) { var c = card(); host.appendChild(c); render(z, c); });
+  }
+  function refresh() { if (LIVEQ && $("ov").classList.contains("on")) render(byId(LIVEQ), $("ov")); if ($("v-quiz").classList.contains("on")) showQuiz(); }
+  // the live quiz, on top of whatever page is open
+  function openLive(id, left) {
+    var z = byId(id); if (!z || hidden === id) return;
+    liveEnd = Date.now() + left * 1000;
+    if (LIVEQ !== id) { LIVEQ = id; render(z, $("ov")); }
+    if (!$("ov").classList.contains("on")) { $("ov").classList.add("on"); document.body.style.overflow = "hidden"; }
+    clearInterval(tick); qtick(); tick = setInterval(qtick, 500);
+  }
+  function qtick() {
+    var s = Math.max(0, Math.ceil((liveEnd - Date.now()) / 1000));
+    if (s > 0) { $("ov-t").textContent = ""; var b = document.createElement("b"); b.textContent = s; $("ov-t").appendChild(b); $("ov-t").appendChild(document.createTextNode(" seconds")); }
+    else { clearInterval(tick); $("ov-t").textContent = "Time’s up"; setTimeout(closeLive, 2500); }
+  }
+  function closeLive() { clearInterval(tick); $("ov").classList.remove("on"); document.body.style.overflow = ""; LIVEQ = null; refresh(); }
+  $("ov-x").addEventListener("click", function () { hidden = LIVEQ; closeLive(); });
+  // ask every few seconds which quiz is live (not while the phone screen is off)
+  function poll() {
+    clearTimeout(pollT);
+    if (!ENDPOINT || !QUIZ.length) return;
+    if (document.hidden) { pollT = setTimeout(poll, 5000); return; }
+    fetch(ENDPOINT + (ENDPOINT.indexOf("?") < 0 ? "?" : "&") + "action=current&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (o) {
+      if (!o || !o.ok) return;
+      var changed = String(o.reached || []) !== String(REACHED); REACHED = o.reached || [];
+      if (o.quiz && o.left > 0) openLive(o.quiz, o.left);
+      if (changed && $("v-quiz").classList.contains("on")) showQuiz();
+    }).catch(function () { }).then(function () {
+      pollT = setTimeout(poll, 4000 + Math.random() * 1500);   // every 4 to 5.5 seconds, so the next question shows up quickly
+    });
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
   fetch("quiz.json").then(function (r) { return r.json(); }).then(function (list) {
-    QUIZ = list; if ($("v-quiz").classList.contains("on")) showQuiz();
+    QUIZ = list; if ($("v-quiz").classList.contains("on")) showQuiz(); poll();
   }).catch(function () { $("q-wait").textContent = "The quiz did not load. Check the connection and open this page again."; });
 
   if (q.get("slide") && !location.hash) history.replaceState(null, "", "#ask");   // a link that names a slide opens the form

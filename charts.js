@@ -984,6 +984,8 @@ a day, on average`, -60, -90, C.muted, 18);
   let EP = "https://script.google.com/macros/s/AKfycbymLQeprv4aLr8qfid_RYscbXD-FEGpQgR2c4K2RLvUfv0Lvy_umj8jyOfrRZtpOwprhA/exec";
   try { const u = new URLSearchParams(location.search).get("quizEndpoint"); if (u && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) EP = u; } catch (e) { }
   let timer = null, busy = false;
+  // the speaker view's small previews load the deck with ?receiver: they show the timer but do not ask for counts
+  const RECV = /receiver/i.test(location.search);
   const paint = (s, o) => {
     s.classList.remove("qz-off");
     // fewer than 3 answers: no empty bars and no "0 answers" on the big screen, just "Answers coming in…"
@@ -1009,7 +1011,10 @@ a day, on average`, -60, -90, C.muted, 18);
     clearInterval(timer); timer = null; clearInterval(clock);
     const s = Reveal.getCurrentSlide();
     if (!s || !s.dataset.quiz || /print-pdf/i.test(location.search)) return;
-    countdown(s); poll(s); timer = setInterval(() => poll(s), 3000);
+    countdown(s); if (!RECV) { poll(s); timer = setInterval(() => poll(s), 3000); }
   };
-  (function wait() { if (window.Reveal && Reveal.isReady && Reveal.isReady()) { Reveal.on("slidechanged", on); on(); } else setTimeout(wait, 100); })();
+  // start as soon as a quiz slide is on screen, however it got there (arrow, grid, speaker view): watch the current slide
+  let shown = null;
+  const check = () => { const s = Reveal.getCurrentSlide(); if (s !== shown) { shown = s; on(); } };
+  (function wait() { if (window.Reveal && Reveal.isReady && Reveal.isReady()) { Reveal.on("slidechanged", check); setInterval(check, 300); check(); } else setTimeout(wait, 100); })();
 })();

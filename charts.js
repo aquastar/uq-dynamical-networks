@@ -998,11 +998,11 @@ a day, on average`, -60, -90, C.muted, 18);
       .then(r => r.json()).then(o => { if (o && o.ok) paint(s, o); else s.classList.add("qz-off"); }, () => s.classList.add("qz-off"))
       .finally(() => { clearTimeout(t); busy = false; });
   };
-  // a 20-second countdown that starts by itself when the quiz slide opens (the answer still comes with one press)
+  // a 30-second countdown that starts by itself when the quiz slide opens (the answer still comes with one press)
   let clock = null;
   const countdown = (s) => {
     clearInterval(clock); const t = s.querySelector(".qz-timer"); if (!t) return;
-    let left = 20; const show = () => { t.classList.toggle("over", left <= 0); t.textContent = ""; if (left > 0) { const b = document.createElement("b"); b.textContent = left; t.appendChild(b); t.appendChild(document.createTextNode(" seconds")); } else t.textContent = "Time!"; };
+    let left = 30; const show = () => { t.classList.toggle("over", left <= 0); t.textContent = ""; if (left > 0) { const b = document.createElement("b"); b.textContent = left; t.appendChild(b); t.appendChild(document.createTextNode(" seconds")); } else t.textContent = "Time!"; };
     show(); clock = setInterval(() => { left--; show(); if (left <= 0) clearInterval(clock); }, 1000);
   };
   const on = () => {

@@ -509,9 +509,9 @@ footer p{margin:4px 0}
   });
 
   // ---------- the quiz: one answer per question and phone (a later tap replaces it); the slide counts them ----------
-  var QUIZ = [], qcur = 0, DEV = "uq-ask-device", ANS = "uq-quiz-answers";
+  var QUIZ = [], qcur = 0, DEV = "uq-ask-device", QANS = "uq-quiz-answers";
   var device = store.get(DEV, ""); if (!device) { device = uid(); store.set(DEV, device); }
-  function answers() { return store.get(ANS, {}); }
+  function answers() { return store.get(QANS, {}); }
   function showQuiz(k) {
     if (!QUIZ.length) return;
     var a = answers();
@@ -549,7 +549,7 @@ footer p{margin:4px 0}
     Array.prototype.forEach.call(btns, function (b) { b.disabled = true; b.setAttribute("aria-pressed", b.firstChild.textContent === L ? "true" : "false"); });
     qsay("wait", "Sending " + L + "…");
     post({ type: "quiz", quiz: z.id, choice: L, device: device, id: uid() }).then(function () {
-      var a = answers(); a[z.id] = L; store.set(ANS, a); showQuiz(QUIZ.indexOf(z));
+      var a = answers(); a[z.id] = L; store.set(QANS, a); showQuiz(QUIZ.indexOf(z));
     }, function () {
       Array.prototype.forEach.call(btns, function (b) { b.disabled = false; });
       qsay("bad", "Not sent. Check the connection, then tap your answer again.");

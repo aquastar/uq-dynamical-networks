@@ -548,15 +548,25 @@ footer p{margin:4px 0}
       st.appendChild(h); st.appendChild(document.createTextNode(z.why || ""));
     }
   }
+  // One tap: the phone shows right or wrong at once (it knows the answer), then sends the answer in the background.
+  // When the script is busy (a whole room tapping at once), the answer waits on the phone and is sent again a few seconds later.
+  var QOUT = "uq-quiz-outbox";
   function vote(z, L, root) {
-    var btns = root.querySelectorAll(".qo button"), st = root.querySelector(".qs");
-    Array.prototype.forEach.call(btns, function (b) { b.disabled = true; b.setAttribute("aria-pressed", b.firstChild.textContent === L ? "true" : "false"); });
-    st.className = "status qs wait"; st.textContent = "Sending " + L + "…";
-    post({ type: "quiz", quiz: z.id, choice: L, device: device, id: uid() }).then(function () {
-      var a = answers(); a[z.id] = L; store.set(QANS, a); refresh();
+    var a = answers(); if (a[z.id]) return;
+    a[z.id] = L; store.set(QANS, a);
+    var box = store.get(QOUT, []); box.push({ type: "quiz", quiz: z.id, choice: L, device: device, id: uid() }); store.set(QOUT, box);
+    refresh(); sendQuiz();
+  }
+  var sending = false;
+  function sendQuiz(tries) {
+    var box = store.get(QOUT, []); if (sending || !box.length || !ENDPOINT) return;
+    sending = true; tries = tries || 0;
+    post(box[0]).then(function () {
+      store.set(QOUT, store.get(QOUT, []).filter(function (x) { return x.id !== box[0].id; }));
+      sending = false; sendQuiz();
     }, function () {
-      Array.prototype.forEach.call(btns, function (b) { b.disabled = false; });
-      st.className = "status qs bad"; st.textContent = "Not sent. Check the connection, then tap your answer again.";
+      sending = false;
+      if (tries < 8) setTimeout(function () { sendQuiz(tries + 1); }, 2000 + tries * 1500 + Math.random() * 2000);
     });
   }
   // the Quiz tab: only the quizzes the talk has reached, the newest first
@@ -587,6 +597,7 @@ footer p{margin:4px 0}
     clearTimeout(pollT);
     if (!ENDPOINT || !QUIZ.length) return;
     if (document.hidden) { pollT = setTimeout(poll, 5000); return; }
+    sendQuiz();   // an answer still waiting on the phone goes out again
     fetch(ENDPOINT + (ENDPOINT.indexOf("?") < 0 ? "?" : "&") + "action=current&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (o) {
       if (!o || !o.ok) return;
       var changed = String(o.reached || []) !== String(REACHED); REACHED = o.reached || [];

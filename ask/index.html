@@ -593,21 +593,28 @@ footer p{margin:4px 0}
   function closeLive() { clearInterval(tick); $("ov").classList.remove("on"); document.body.style.overflow = ""; LIVEQ = null; refresh(); }
   $("ov-x").addEventListener("click", function () { hidden = LIVEQ; closeLive(); });
   // ask every few seconds which quiz is live (not while the phone screen is off)
+  var asking = false;   // one question to the server at a time, even when several events call poll() together
   function poll() {
+    if (asking) return;
     clearTimeout(pollT);
     if (!ENDPOINT || !QUIZ.length) return;
     if (document.hidden) { pollT = setTimeout(poll, 5000); return; }
     sendQuiz();   // an answer still waiting on the phone goes out again
-    fetch(ENDPOINT + (ENDPOINT.indexOf("?") < 0 ? "?" : "&") + "action=current&t=" + Date.now()).then(function (r) { return r.json(); }).then(function (o) {
+    asking = true;
+    var ctl = window.AbortController ? new AbortController() : null, cut = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);   // a stuck request must not stop the asking
+    fetch(ENDPOINT + (ENDPOINT.indexOf("?") < 0 ? "?" : "&") + "action=current&t=" + Date.now(), ctl ? { signal: ctl.signal } : {}).then(function (r) { return r.json(); }).then(function (o) {
       if (!o || !o.ok) return;
       var changed = String(o.reached || []) !== String(REACHED); REACHED = o.reached || [];
       if (o.quiz && o.left > 0) openLive(o.quiz, o.left);
       if (changed && $("v-quiz").classList.contains("on")) showQuiz();
     }).catch(function () { }).then(function () {
+      clearTimeout(cut); asking = false;
       pollT = setTimeout(poll, 4000 + Math.random() * 1500);   // every 4 to 5.5 seconds, so the next question shows up quickly
     });
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
+  // back to the page (another app, the back button, the screen on again): ask at once
+  window.addEventListener("pageshow", function () { poll(); }); window.addEventListener("focus", function () { poll(); }); window.addEventListener("online", function () { poll(); }); document.addEventListener("resume", function () { poll(); });
   fetch("quiz.json").then(function (r) { return r.json(); }).then(function (list) {
     QUIZ = list; if ($("v-quiz").classList.contains("on")) showQuiz(); poll();
   }).catch(function () { $("q-wait").textContent = "The quiz did not load. Check the connection and open this page again."; });
